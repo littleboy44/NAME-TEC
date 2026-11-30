@@ -1047,6 +1047,31 @@ body.sidebar-collapsed .sidebar-profile {
   box-shadow: none !important;
   border-radius: 0;
 }
+
+/* NAME-TEC 상단 광고 영역 */
+.ad-slot-top {
+  width: min(calc(100% - 40px), 970px);
+  min-height: 90px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px dashed #dfd2c1;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.35);
+  color: #aa9985;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 768px) {
+  .ad-slot-top {
+    min-height: 70px;
+    margin: 14px auto;
+  }
+}
+
 </style>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 </head>
@@ -1123,6 +1148,10 @@ body.sidebar-collapsed .sidebar-profile {
 <main class="main-content">
 
 <div id="page-home" class="app-page">
+
+<div class="ad-slot ad-slot-top">
+  <span>ADVERTISEMENT</span>
+</div>
 
 <section class="wrap hero">
 
