@@ -4,6 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAME-TEC — 나만의 이름을 뚝딱!</title>
 
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8051532848631290"
+     crossorigin="anonymous"></script>
+
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.4/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
 
 <style>
@@ -1035,7 +1040,13 @@ body.sidebar-collapsed .sidebar-profile {
   padding: 8px 0 !important;
   background: transparent !important;
 }
-
+/* 사이드바 접힘 상태: 프로필 흰색 원형 배경 제거 */
+#sidebar[data-collapsed="true"] .profile-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
 </style>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 </head>
