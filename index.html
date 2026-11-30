@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAME-TEC — 나만의 이름을 뚝딱!</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.4/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
+
 <style>
 :root{
   --ink:#3b3028;
@@ -16,7 +19,7 @@
   --panel:#fffdf8;
   --shadow:0 12px 30px rgba(91,57,29,.10);
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:21px;letter-spacing:-.7px;display:inline-flex;align-items:center;gap:8px}.brand span:not(.brand-star){color:var(--green)}.brand .brand-star{
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Wanted Sans",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;font-size:21px;letter-spacing:-.7px;display:inline-flex;align-items:center;gap:8px}.brand span:not(.brand-star){color:var(--green)}.brand .brand-star{
   display:inline-grid;
   place-items:center;
   width:29px;
@@ -44,8 +47,190 @@
 .btn:active{
   transform:translateY(4px);
   box-shadow:0 0 0 #b95325;
-}.btn.light{background:#fff0df;color:var(--ink)}.btn.outline{background:transparent;color:var(--green);border:1px solid #ffc58f}.hero{padding:74px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:750;font-size:12px;letter-spacing:1.7px;text-transform:uppercase}.dot{height:7px;width:7px;background:var(--lime);border:1px solid #b4d957;border-radius:50%;box-shadow:0 0 0 3px #c8f36b35}h1{font-size:clamp(42px,5.6vw,70px);line-height:1.03;letter-spacing:-3px;margin:20px 0}.hero p{color:var(--muted);font-size:17px;max-width:470px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-art{background:linear-gradient(135deg,#fff0df 0%,#fff8ef 52%,#ffe4d9 100%);border-radius:28px;min-height:350px;padding:25px;position:relative;overflow:hidden}.orb{position:absolute;width:250px;height:250px;border-radius:50%;background:linear-gradient(135deg,#ffbd72,#ff3038);right:-40px;top:-50px;opacity:.85}.name-card{position:relative;background:#fff;border:1px solid #f0e6dc;border-radius:22px;padding:24px;max-width:360px;margin:55px auto 0;box-shadow:var(--shadow);transform:rotate(-2deg)}.mini{font-size:11px;letter-spacing:1.4px;color:#8987a4;font-weight:800}.sample-name{font-size:42px;font-weight:850;letter-spacing:-1.7px;margin:5px 0}.name-card p{font-size:13px;margin:0;color:var(--muted)}.tag{display:inline-block;background:#fff0df;border-radius:999px;padding:6px 10px;font-size:11px;color:#b84b00;margin:16px 5px 0 0}.float{position:absolute;right:22px;bottom:22px;background:#fff;padding:13px 16px;border-radius:14px;font-size:12px;box-shadow:var(--shadow)}section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:32px;letter-spacing:-1.3px;margin:6px 0}.section-head p{color:var(--muted);margin:0;max-width:450px}.panel{
-  background:linear-gradient(145deg,#fffdf8,#fff4e5);
+}.btn.light{background:#fff0df;color:var(--ink)}
+.btn.outline{background:transparent;color:var(--green);border:1px solid #ffc58f}
+
+.hero{
+  padding:74px 0 54px;
+  display:grid;
+  grid-template-columns:1fr 0.95fr;
+  gap:55px;
+  align-items:center;
+}
+
+.hero-copy{
+  min-width:0;
+  max-width:560px;
+}
+
+.hero-copy h1{
+  font-size:clamp(42px,5.2vw,66px);
+  line-height:1.16;
+  letter-spacing:-2.5px;
+  margin:20px 0;
+  word-break:keep-all;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--green);
+  font-weight:750;
+  font-size:12px;
+  letter-spacing:1.7px;
+  text-transform:uppercase;
+}
+
+.dot{
+  height:7px;
+  width:7px;
+  background:var(--lime);
+  border:1px solid #b4d957;
+  border-radius:50%;
+  box-shadow:0 0 0 3px #c8f36b35;
+}
+
+h1{
+  font-size:clamp(42px,5.6vw,70px);
+  line-height:1.12;
+  letter-spacing:-2.5px;
+  margin:20px 0;
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  max-width:470px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+
+.hero-art{
+  background:linear-gradient(135deg,#fff0df 0%,#fff8ef 52%,#ffe4d9 100%);
+  border-radius:28px;
+  min-height:350px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.orb{
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffbd72,#ff3038);
+  right:-40px;
+  top:-50px;
+  opacity:.85;
+}
+
+.name-card{
+  position:relative;
+  background:#fff;
+  border:1px solid #f0e6dc;
+  border-radius:22px;
+  padding:24px;
+  max-width:360px;
+  margin:55px auto 0;
+  box-shadow:var(--shadow);
+  transform:rotate(-2deg);
+}
+
+.mini{
+  font-size:11px;
+  letter-spacing:1.4px;
+  color:#8987a4;
+  font-weight:800;
+}
+
+.sample-name{
+  font-size:42px;
+  font-weight:850;
+  letter-spacing:-1.7px;
+  margin:5px 0;
+}
+
+.name-card p{
+  font-size:13px;
+  margin:0;
+  color:var(--muted);
+}
+
+.tag{
+  display:inline-block;
+  background:#fff0df;
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:11px;
+  color:#b84b00;
+  margin:16px 5px 0 0;
+}
+
+.float{
+  position:absolute;
+  right:22px;
+  bottom:22px;
+  background:#fff;
+  padding:13px 16px;
+  border-radius:14px;
+  font-size:12px;
+  box-shadow:var(--shadow);
+}
+
+section{
+  padding:48px 0;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.section-head h2{
+  font-size:32px;
+  letter-spacing:-1.3px;
+  margin:6px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  margin:0;
+  max-width:450px;
+}
+
+.panel{
+
+@media(max-width:760px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:30px;
+    padding-top:45px;
+  }
+
+  .hero-copy{
+    max-width:100%;
+  }
+
+  .hero-copy h1{
+    font-size:clamp(36px,9vw,52px);
+    letter-spacing:-2px;
+  }
+
+  .hero-art{
+    min-height:320px;
+  }
+}  background:linear-gradient(145deg,#fffdf8,#fff4e5);
   border:1px solid #e8d5bd;
   border-radius:20px;
   padding:26px;
@@ -636,6 +821,220 @@
   }
 }
 
+/* NAME-TEC 사이드바 */
+.sidebar {
+  position: fixed;
+  top: 76px;
+  left: 0;
+  bottom: 0;
+  width: 245px;
+  padding: 22px 16px;
+  background: #fffaf2;
+  border-right: 1px solid #eadfce;
+  z-index: 100;
+  transition: width .25s ease, transform .25s ease;
+  overflow: hidden;
+}
+
+.sidebar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.sidebar-logo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #9a795b;
+}
+
+.sidebar-toggle {
+  border: 0;
+  background: transparent;
+  color: #594536;
+  font-size: 21px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  background: #f5eadc;
+  border-radius: 13px;
+  margin-bottom: 24px;
+  white-space: nowrap;
+}
+
+.profile-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 19px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-info strong {
+  font-size: 13px;
+  color: #44372d;
+}
+
+.profile-info span {
+  font-size: 11px;
+  color: #8a7868;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #665747;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: #f5e5d2;
+  color: #a94d24;
+}
+
+.sidebar-icon {
+  width: 22px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 19px;
+}
+
+.sidebar-label {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* 중앙 콘텐츠 */
+.main-content {
+  margin-left: 245px;
+  transition: margin-left .25s ease;
+  min-width: 0;
+}
+
+.main-content > .hero,
+.main-content > section {
+  width: min(1120px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 사이드바 접힌 상태 */
+body.sidebar-collapsed .sidebar {
+  width: 70px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+body.sidebar-collapsed .main-content {
+  margin-left: 70px;
+}
+
+body.sidebar-collapsed .sidebar-logo,
+body.sidebar-collapsed .profile-info,
+body.sidebar-collapsed .sidebar-label {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-profile {
+  justify-content: center;
+  padding: 8px 0;
+  background: transparent;
+}
+
+body.sidebar-collapsed .sidebar-item {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    top: 65px;
+    width: 245px;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 25px #00000012;
+  }
+
+  body.sidebar-mobile-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .main-content,
+  body.sidebar-collapsed .main-content {
+    margin-left: 0;
+  }
+
+  body.sidebar-collapsed .sidebar {
+    width: 245px;
+  }
+
+  body.sidebar-collapsed .sidebar-logo,
+  body.sidebar-collapsed .profile-info,
+  body.sidebar-collapsed .sidebar-label {
+    display: initial;
+  }
+
+  body.sidebar-collapsed .sidebar-item {
+    justify-content: flex-start;
+    padding: 12px;
+  }
+}
+
+body.sidebar-collapsed .sidebar {
+  width: 70px !important;
+}
+
+body.sidebar-collapsed .main-content {
+  margin-left: 70px !important;
+}
+
+body.sidebar-collapsed .sidebar-logo,
+body.sidebar-collapsed .profile-info,
+body.sidebar-collapsed .sidebar-label {
+  display: none !important;
+}
+
+body.sidebar-collapsed .sidebar-profile,
+body.sidebar-collapsed .sidebar-item {
+  justify-content: center !important;
+}
+
+body.sidebar-collapsed .sidebar-profile {
+  padding: 8px 0 !important;
+  background: transparent !important;
+}
 
 </style>
 <script src="https://js.tosspayments.com/v2/standard"></script>
@@ -658,16 +1057,90 @@
   </span>
 </nav>
 </header>
-<main>
-<section class="wrap hero">
-  <div><div class="eyebrow"><span class="dot"></span> YOUR NAME, YOUR STORY</div>
-<h1>당신만의 <span style="color:var(--lime)">특별한</span><br>이름을 만들어보세요!</h1>
-<p>영어 이름부터 게임 닉네임, 브랜드 이름, 다국어 이름까지. 취향과 목적에 맞는 나만의 이름을 발견해 보세요.</p>
-<div class="hero-actions">
-  <a class="btn" href="#generator" style="text-decoration:none">나만의 이름 찾기 ↗</a>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <span class="sidebar-logo">MY SPACE</span>
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="사이드바 접기">
+  ☰
+</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="profile-icon">
+  <svg viewBox="0 0 64 64" width="25" height="25"
+       fill="none" stroke="#80654D"
+       stroke-width="3" stroke-linecap="round">
+    <circle cx="32" cy="23" r="8"/>
+    <path d="M15 51c2-10 8-16 17-16s15 6 17 16"/>
+  </svg>
 </div>
-  <div class="hero-art"><div class="orb"></div><div class="name-card"><div class="mini">YOUR ENGLISH NAME</div><div class="sample-name" style="font-family:Georgia,serif;font-style:italic;font-size:48px">Eunji</div><p>나만의 영어 이름 · Your English Name</p><span class="tag">Warm</span><span class="tag">Classic</span><span class="tag">Easy to say</span></div><div class="float">✦ 나에게 어울리는 이름을 발견해요</div></div>
+    <div class="profile-info">
+      <strong id="sidebarUserName">내 프로필</strong>
+      <span>로그인 / 회원가입</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-menu">
+    <button class="sidebar-item active" onclick="showSidebarPage('home')">
+      <span class="sidebar-icon">⌂</span>
+      <span class="sidebar-label">홈</span>
+    </button>
+    <button class="sidebar-item" onclick="showSidebarPage('generator')">
+      <span class="sidebar-icon">✦</span>
+      <span class="sidebar-label">이름 만들기</span>
+    </button>
+    <button class="sidebar-item" onclick="showSidebarPage('saved')">
+      <span class="sidebar-icon">♡</span>
+      <span class="sidebar-label">저장한 이름</span>
+    </button>
+    <button class="sidebar-item" onclick="showSidebarPage('history')">
+      <span class="sidebar-icon">◷</span>
+      <span class="sidebar-label">생성 기록</span>
+    </button>
+    <button class="sidebar-item" onclick="showSidebarPage('credits')">
+      <span class="sidebar-icon">◈</span>
+      <span class="sidebar-label">이용권 관리</span>
+    </button>
+    <button class="sidebar-item" onclick="showSidebarPage('settings')">
+      <span class="sidebar-icon">⚙</span>
+      <span class="sidebar-label">설정</span>
+    </button>
+  </nav>
+</aside>
+
+<main class="main-content">
+
+<div id="page-home" class="app-page">
+
+<section class="wrap hero">
+
+
+<div class="hero-copy">
+  <div class="eyebrow">
+    <span class="dot"></span> YOUR NAME, YOUR STORY
+  </div>
+
+  <h1>
+    당신만의 <span style="color:var(--lime)">특별한</span><br>
+    이름을 찾아보세요!
+  </h1>
+
+  <p>
+    영어 이름부터 게임 닉네임, 브랜드 이름, 다국어 이름까지.
+    취향과 목적에 맞는 나만의 이름을 발견해 보세요.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn" href="#generator" style="text-decoration:none">
+      나만의 이름 찾기 ↗
+    </a>
+  </div>
+</div>
+  <div class="hero-art"><div class="orb"></div><div class="name-card"><div class="mini">YOUR ENGLISH NAME</div><div class="sample-name" style="font-family:'Wanted Sans',sans-serif;font-style:normal;font-size:42px;line-height:1.3;letter-spacing:-1.5px">Eunji</div><p>나만의 영어 이름 · Your English Name</p><span class="tag">Warm</span><span class="tag">Classic</span><span class="tag">Easy to say</span></div><div class="float">✦ 나에게 어울리는 이름을 발견해요</div></div>
 </section>
+</div>
+<div id="page-generator" class="app-page" style="display:none;"></div>
 <section id="generator" class="wrap">
 <div class="section-head">
   <div>
@@ -789,21 +1262,49 @@
   </div>
 </section>
 
-<section id="premium" class="wrap">
+</div>
+<div id="page-credits" class="app-page" style="display:none;">
+
+<section class="wrap">
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">MY CREDITS / MANAGEMENT</div>
+      <h2>이용권 관리</h2>
+    </div>
+    <p>보유한 이용권을 확인하고 프리미엄 이름 추천을 이용해 보세요.</p>
+  </div>
+
+  <!-- 보유 이용권 -->
+  <div class="panel" style="margin-bottom:24px;">
+    <div class="origin-status">MY CREDITS</div>
+    <h2>현재 보유 이용권</h2>
+
+    <div style="font-size:36px;font-weight:800;margin:12px 0;">
+      <span id="creditsPageBalance">확인 중</span>
+    </div>
+
+    <p class="hint">이용권은 프리미엄 이름 추천에 사용할 수 있습니다.</p>
+  </div>
+
+  <!-- 이용권 구매 -->
   <div class="panel premium-panel">
+
     <div class="origin-status">NAME-TEC PREMIUM</div>
 
-<h2>더 특별한 이름을 발견하세요</h2>
-<p>이용권을 사용해 프리미엄 이름 추천을 받아보세요.</p>
+    <h2>더 특별한 이름을 발견하세요</h2>
+    <p>나에게 맞는 이용권을 선택하고 프리미엄 추천을 이용해 보세요.</p>
 
     <div class="premium-price">
-      <h3>나에게 맞는 이용권을 선택하세요</h3>
+      <h3>이용권 충전하기</h3>
 
       <div class="premium-benefits">
+
         <div>
           <h3>PLUS</h3>
           <p><strong>990원</strong></p>
           <p>프리미엄 이름 생성 3회</p>
+
           <button
             type="button"
             class="btn"
@@ -816,6 +1317,7 @@
           <h3>PREMIUM</h3>
           <p><strong>2,900원</strong></p>
           <p>프리미엄 이름 생성 10회</p>
+
           <button
             type="button"
             class="btn"
@@ -823,18 +1325,29 @@
             PREMIUM 구매하기
           </button>
         </div>
+
       </div>
     </div>
 
     <p>결제 후 이용권이 계정에 자동으로 지급됩니다.</p>
   </div>
+
+  <!-- 이용 내역 -->
+  <div class="panel" style="margin-top:24px;">
+    <div class="origin-status">TRANSACTION HISTORY</div>
+    <h2>이용 내역</h2>
+    <p>이용권 충전 및 프리미엄 추천 사용 내역을 확인할 수 있는 영역입니다.</p>
+
+    <div style="padding:20px;background:#fff8ed;border-radius:12px;margin-top:16px;">
+      <p style="margin:0;">이용 내역 연결 예정</p>
+      <span class="hint">결제 및 이용권 사용 기록을 다음 단계에서 연결합니다.</span>
+    </div>
+  </div>
+
 </section>
 
+</div>
 </main>
-
-
-
-
 
 
 <footer class="wrap footer">
@@ -2710,28 +3223,42 @@ function openModal(type){const title=document.getElementById("modalTitle"),conte
 function updateAuthButton() {
   const authButton = document.getElementById("authButton");
   const creditsDisplay = document.getElementById("creditsDisplay");
-  const user = JSON.parse(localStorage.getItem("nametec_user") || "null");
+  const creditsPageBalance = document.getElementById("creditsPageBalance");
 
-  if (!authButton) return;
+  const user = JSON.parse(
+    localStorage.getItem("nametec_user") || "null"
+  );
 
-  if (user) {
-    authButton.textContent = "로그아웃";
-    authButton.onclick = logout;
+  const credits = user ? (Number(user.credits) || 0) : 0;
 
-    if (creditsDisplay) {
-      creditsDisplay.textContent = "이용권 " + (Number(user.credits) || 0) + "회";
-      creditsDisplay.style.display = "inline-block";
+  // 상단 로그인 버튼
+  if (authButton) {
+    if (user) {
+      authButton.textContent = "로그아웃";
+      authButton.onclick = logout;
+    } else {
+      authButton.textContent = "로그인 / 가입";
+      authButton.onclick = () => openModal("auth");
     }
-  } else {
-    authButton.textContent = "로그인 / 가입";
-    authButton.onclick = () => openModal("auth");
+  }
 
-    if (creditsDisplay) {
+  // 상단 이용권 표시
+  if (creditsDisplay) {
+    if (user) {
+      creditsDisplay.textContent = "이용권 " + credits + "회";
+      creditsDisplay.style.display = "inline-block";
+    } else {
       creditsDisplay.style.display = "none";
     }
   }
-}
 
+  // 이용권 관리 페이지 잔액 표시
+  if (creditsPageBalance) {
+    creditsPageBalance.textContent = user
+      ? credits + "회"
+      : "로그인 필요";
+  }
+}
 
 function logout() {
   localStorage.removeItem("nametec_token");
@@ -2932,5 +3459,95 @@ updateAuthButton();
 </footer>
 
 <script src="/analytics.js" data-site="name-tec" defer></script>
+
+<script>
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const main = document.querySelector(".main-content");
+
+  if (!sidebar || !main) return;
+
+  const isCollapsed = sidebar.dataset.collapsed === "true";
+
+  if (isCollapsed) {
+    sidebar.style.width = "245px";
+    main.style.marginLeft = "245px";
+    sidebar.dataset.collapsed = "false";
+  } else {
+    sidebar.style.width = "70px";
+    main.style.marginLeft = "70px";
+    sidebar.dataset.collapsed = "true";
+  }
+
+  sidebar.querySelectorAll(
+    ".sidebar-logo, .profile-info, .sidebar-label"
+  ).forEach(el => {
+    el.style.display = isCollapsed ? "" : "none";
+  });
+
+  sidebar.querySelectorAll(
+    ".sidebar-profile, .sidebar-item"
+  ).forEach(el => {
+    el.style.justifyContent = isCollapsed ? "" : "center";
+  });
+}
+
+// 사이드바 메뉴 이동
+function showSidebarPage(page) {
+  const pageMap = {
+    home: "page-home",
+    generator: "page-generator",
+    credits: "page-credits"
+  };
+
+  // 아직 준비되지 않은 기능
+  if (!pageMap[page]) {
+    alert("해당 기능은 준비 중입니다.");
+    return;
+  }
+
+  // 모든 화면 숨기기
+  document.querySelectorAll(".app-page").forEach(el => {
+    el.style.display = "none";
+  });
+
+  // 선택한 화면 표시
+  const targetPage = document.getElementById(pageMap[page]);
+
+  if (targetPage) {
+    targetPage.style.display = "";
+  }
+
+  // 사이드바 활성 메뉴 변경
+  document.querySelectorAll(".sidebar-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  const clickedItem = [...document.querySelectorAll(".sidebar-item")]
+    .find(item => item.getAttribute("onclick")?.includes(`'${page}'`));
+
+  clickedItem?.classList.add("active");
+
+  // 모바일에서 메뉴 선택 후 사이드바 닫기
+  if (window.innerWidth <= 760) {
+    document.body.classList.remove("sidebar-mobile-open");
+  }
+
+  // 화면 맨 위로 이동
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("load", function () {
+  const toggleButton = document.getElementById("sidebarToggle");
+
+  if (toggleButton) {
+    toggleButton.addEventListener("click", toggleSidebar);
+  } else {
+    console.error("sidebarToggle 버튼을 찾을 수 없습니다.");
+  }
+});
+
+</script>
 </body>
-</html> 
+</html>

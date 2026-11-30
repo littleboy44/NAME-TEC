@@ -116,15 +116,24 @@ app.post("/api/payments/confirm", verifyUser, async (req, res) => {
       });
     }
 
-    if (order.status === "paid") {
-      if (order.payment_key === paymentKey) {
-        await client.query("COMMIT");
-        return res.json({
-          message: "이미 지급 완료된 결제입니다.",
-          creditsAdded: 0,
-          paymentKey
-        });
-      }
+if (order.status === "paid") {
+  if (order.payment_key === paymentKey) {
+    const balanceResult = await client.query(
+      `SELECT credits
+       FROM users
+       WHERE id = $1 AND site_id = $2`,
+      [req.userId, req.siteId]
+    );
+
+    await client.query("COMMIT");
+
+    return res.json({
+      message: "이미 지급 완료된 결제입니다.",
+      creditsAdded: 0,
+      creditsBalance: Number(balanceResult.rows[0]?.credits) || 0,
+      paymentKey
+    });
+  }
 
       await client.query("ROLLBACK");
       return res.status(409).json({
@@ -293,18 +302,26 @@ if (tossData.status !== "DONE") {
       throw new Error("주문 정보를 다시 확인할 수 없습니다.");
     }
 
-    if (currentOrder.status === "paid") {
-      if (currentOrder.payment_key === paymentKey) {
-        await client.query("COMMIT");
-        client.release();
-        client = null;
+if (currentOrder.status === "paid") {
+  if (currentOrder.payment_key === paymentKey) {
+    const balanceResult = await client.query(
+      `SELECT credits
+       FROM users
+       WHERE id = $1 AND site_id = $2`,
+      [req.userId, req.siteId]
+    );
 
-        return res.json({
-          message: "이미 지급 완료된 결제입니다.",
-          creditsAdded: 0,
-          paymentKey
-        });
-      }
+    await client.query("COMMIT");
+    client.release();
+    client = null;
+
+    return res.json({
+      message: "이미 지급 완료된 결제입니다.",
+      creditsAdded: 0,
+      creditsBalance: Number(balanceResult.rows[0]?.credits) || 0,
+      paymentKey
+    });
+  }
 
       throw new Error("다른 결제가 이미 처리된 주문입니다.");
     }
@@ -335,35 +352,59 @@ if (paymentInsert.rows.length !== 1) {
 }
 
 const userUpdate = await client.query(
-      `UPDATE users
-       SET credits = credits + $1
-       WHERE id = $2 AND site_id = $3`,
-      [
-        currentOrder.credits,
-        req.userId,
-        req.siteId
-      ]
-    );
+  `UPDATE users
+   SET credits = credits + $1
+   WHERE id = $2 AND site_id = $3
+   RETURNING credits`,
+  [
+    currentOrder.credits,
+    req.userId,
+    req.siteId
+  ]
+);
+
+if (userUpdate.rowCount !== 1) {
+  throw new Error("이용권 지급 대상 회원을 찾을 수 없습니다.");
+}
 
     if (userUpdate.rowCount !== 1) {
       throw new Error("이용권 지급 대상 회원을 찾을 수 없습니다.");
     }
 
-    await client.query(
-      `UPDATE payment_orders
-       SET status = 'paid',
-           approved_at = CURRENT_TIMESTAMP
-       WHERE order_id = $1`,
-      [orderId]
-    );
+await client.query(
+  `UPDATE payment_orders
+   SET status = 'paid',
+       approved_at = CURRENT_TIMESTAMP
+   WHERE order_id = $1
+     AND user_id = $2
+     AND site_id = $3
+     AND status = 'processing'
+     AND payment_key = $4`,
+  [orderId, req.userId, req.siteId, paymentKey]
+);
+
+// 주문 완료 처리 여부 확인
+const paidOrder = await client.query(
+  `SELECT order_id
+   FROM payment_orders
+   WHERE order_id = $1
+     AND status = 'paid'
+     AND payment_key = $2`,
+  [orderId, paymentKey]
+);
+
+if (paidOrder.rowCount !== 1) {
+  throw new Error("주문 완료 처리에 실패했습니다.");
+}
 
     await client.query("COMMIT");
 
-    return res.json({
-      message: "결제가 완료되었습니다.",
-      creditsAdded: currentOrder.credits,
-      paymentKey
-    });
+return res.json({
+  message: "결제가 완료되었습니다.",
+  creditsAdded: currentOrder.credits,
+  creditsBalance: Number(userUpdate.rows[0].credits),
+  paymentKey
+});
 
   } catch (error) {
     if (client) {
@@ -378,6 +419,44 @@ const userUpdate = await client.query(
 
   } finally {
     client?.release();
+  }
+});
+
+// 로그인 회원 정보 조회
+app.get("/api/auth/me", verifyUser, async (req, res) => {
+  try {
+    const result = await db.query(
+      `SELECT id, email, credits, premium_until, created_at
+       FROM users
+       WHERE id = $1 AND site_id = $2`,
+      [req.userId, req.siteId]
+    );
+
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(404).json({
+        message: "회원 정보를 찾을 수 없습니다."
+      });
+    }
+
+    res.json({
+      message: "회원 정보 조회 성공",
+      user: {
+        id: user.id,
+        email: user.email,
+        credits: Number(user.credits) || 0,
+        premium_until: user.premium_until,
+        created_at: user.created_at
+      }
+    });
+
+  } catch (error) {
+    console.error("회원 정보 조회 오류:", error);
+
+    res.status(500).json({
+      message: "회원 정보를 불러오지 못했습니다."
+    });
   }
 });
 

@@ -150,33 +150,49 @@
             data.message || "결제 승인에 실패했습니다."
           );
         }
+const successData = {
+  creditsAdded: Number(data.creditsAdded) || 0,
+  orderId
+};
+// 서버에서 받은 실제 이용권 잔액으로 회원 정보 갱신
+const user = JSON.parse(
+  localStorage.getItem("nametec_user") || "null"
+);
 
-        const successData = {
-          creditsAdded: Number(data.creditsAdded) || 0,
-          orderId
-        };
+if (
+  user &&
+  Number.isSafeInteger(successData.creditsBalance) &&
+  successData.creditsBalance >= 0
+) {
+  user.credits = successData.creditsBalance;
 
-        // 성공 결과를 현재 브라우저 탭에 저장
-        sessionStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(successData)
-        );
+  localStorage.setItem(
+    "nametec_user",
+    JSON.stringify(user)
+  );
+}
 
-        // URL에서 결제 정보 제거
-        window.history.replaceState(
-          {},
-          document.title,
-          window.location.pathname
-        );
+// 성공 결과를 현재 브라우저 탭에 저장
+sessionStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(successData)
+);
 
-        showSuccess(successData);
+// URL에서 결제 정보 제거
+window.history.replaceState(
+  {},
+  document.title,
+  window.location.pathname
+);
 
-      } catch (error) {
-        console.error("결제 승인 오류:", error);
-        result.textContent = "결제 확인이 필요합니다.";
-        message.textContent = error.message;
-      }
-    }
+showSuccess(successData);
+
+} catch (error) {
+  console.error("결제 승인 오류:", error);
+  result.textContent = "결제 확인이 필요합니다.";
+  message.textContent = error.message;
+}
+}
 
     confirmPayment();
   </script>
