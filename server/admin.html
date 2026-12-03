@@ -170,7 +170,214 @@
   margin-bottom: 20px;
 }
 
+
+/* ==================================
+   THE FUSEBOX — INDUSTRIAL CONTROL
+================================== */
+
+:root {
+  --fuse-bg: #20242B;
+  --fuse-panel: #292F38;
+  --fuse-panel-light: #343B45;
+  --fuse-orange: #FF9F43;
+  --fuse-green: #B7F34A;
+  --fuse-ivory: #F5F1E8;
+  --fuse-muted: #A5ADB7;
+}
+
+body {
+  background: var(--fuse-bg);
+  color: var(--fuse-ivory);
+  font-family: Arial, sans-serif;
+}
+
+#login {
+  background: var(--fuse-panel);
+  color: var(--fuse-ivory);
+  border: 1px solid #414954;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+#login h1,
+#login h2 {
+  color: var(--fuse-orange);
+}
+
+#login .info {
+  color: var(--fuse-green);
+}
+
+#login input {
+  background: #20242B;
+  border: 1px solid #4B5561;
+  color: var(--fuse-ivory);
+}
+
+button {
+  background: var(--fuse-orange);
+  color: #20242B;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--fuse-green);
+}
+
+.admin-layout {
+  background: var(--fuse-bg);
+  border: 1px solid #414954;
+  border-radius: 10px;
+  min-height: 850px;
+}
+
+.admin-sidebar {
+  background: #181C22;
+  border-right: 1px solid #414954;
+  padding: 28px 18px;
+}
+
+.admin-sidebar h2 {
+  color: var(--fuse-orange);
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.admin-sidebar h2 span {
+  display: block;
+  color: var(--fuse-muted);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.sidebar-label {
+  color: var(--fuse-orange);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 28px 10px 12px;
+}
+
+.admin-sidebar .menu-item {
+  color: #B9C0C9;
+  border-radius: 5px;
+  border-left: 3px solid transparent;
+}
+
+.admin-sidebar .menu-item:hover,
+.admin-sidebar .menu-item.active {
+  background: #343B45;
+  color: var(--fuse-ivory);
+  border-left-color: var(--fuse-orange);
+}
+
+.admin-main {
+  background: var(--fuse-bg);
+  color: var(--fuse-ivory);
+}
+
+.admin-main h2,
+.admin-main h3 {
+  color: var(--fuse-ivory);
+}
+
+.admin-main .info {
+  color: var(--fuse-muted);
+}
+
+.admin-main .card,
+.admin-table-card {
+  background: var(--fuse-panel);
+  color: var(--fuse-ivory);
+  border: 1px solid #414954;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.admin-table-card h3 {
+  color: var(--fuse-orange);
+}
+
+.admin-table-card table {
+  color: var(--fuse-ivory);
+}
+
+.admin-table-card th {
+  background: #343B45;
+  color: var(--fuse-orange);
+  border-color: #4B5561;
+}
+
+.admin-table-card td {
+  border-color: #414954;
+  color: var(--fuse-ivory);
+}
+
+.admin-main input,
+.admin-main select {
+  background: #20242B;
+  color: var(--fuse-ivory);
+  border: 1px solid #4B5561;
+}
+
+.admin-main input::placeholder {
+  color: #929BA6;
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .admin-sidebar .menu-item {
+    display: inline-block;
+    margin: 3px;
+  }
+
+  .admin-main {
+    padding: 16px;
+  }
+
+  #dashboard {
+    padding: 8px;
+  }
+
+  .site-tabs {
+    flex-wrap: wrap;
+  }
+
+  .site-tabs button {
+    width: auto;
+    flex: 1 1 110px;
+  }
+
+  .admin-table-card {
+    overflow-x: auto;
+  }
+
+  #login {
+    width: calc(100% - 28px);
+    margin: 40px auto;
+    padding: 24px;
+  }
+}
+
+
   </style>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#20242B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FUSEBOX">
+
 </head>
 
 <body>
@@ -184,7 +391,7 @@
     CASTLE CONTROL CENTER
   </h1>
   <p class="info" style="letter-spacing: 2px;">
-    SITE MANAGEMENT SYSTEM
+    PIN-OUT PRIVATE SYSTEM
   </p>
 </div>
       <h2>관리자 로그인</h2>
@@ -211,7 +418,7 @@
     <div class="admin-layout">
 
 <aside class="admin-sidebar">
-<h2>CASTLE ADMIN</h2>
+<h2>PIN-OUT <span> / THE FUSEBOX</span></h2>
 
 <p class="sidebar-label">MAIN MENU</p>
 
@@ -635,7 +842,7 @@
 
   <script>
     
-      const ADMIN_SITE_NAME = "CASTLE CONTROL CENTER";
+      const ADMIN_SITE_NAME = "THE FUSEBOX";
 
     document.getElementById("pageTitle").textContent = ADMIN_SITE_NAME;
     document.getElementById("mainTitle").textContent = ADMIN_SITE_NAME;
@@ -1291,5 +1498,15 @@ async function changeMemberCredits() {
 
 
   </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service Worker 등록 실패:", error));
+  });
+}
+</script>
+
 </body>
 </html>
