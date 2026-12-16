@@ -858,6 +858,154 @@ body {
   }
 }
 
+
+/* FUSEBOX CONTROL CENTER LAYOUT */
+.admin-layout {
+  min-height: calc(100vh - 40px);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.25);
+}
+
+.admin-sidebar {
+  flex: 0 0 250px;
+  position: relative;
+}
+
+.admin-sidebar h2 {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #303944;
+}
+
+.admin-main {
+  padding: 0 34px 40px;
+  background: #151a21;
+}
+
+.fuse-topbar {
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #303944;
+  margin-bottom: 30px;
+}
+
+.fuse-topbar h1 {
+  margin: 7px 0 4px;
+  color: #f5f1e8;
+  font-size: 27px;
+  letter-spacing: 1px;
+  font-weight: 850;
+}
+
+.fuse-topbar p {
+  margin: 0;
+  color: #929daa;
+  font-size: 13px;
+}
+
+.fuse-kicker {
+  color: #ff9f43;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.fuse-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #39434f;
+  border-radius: 30px;
+  color: #c4ccd5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.fuse-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b7f34a;
+  box-shadow: 0 0 10px rgba(183,243,74,.5);
+}
+
+#overviewStats {
+  margin-top: 0 !important;
+}
+
+#overviewStats > h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+#overviewStats > div {
+  margin-top: 24px;
+  gap: 18px !important;
+}
+
+#overviewStats > div > .card {
+  min-height: 155px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg,#252d37,#1d242d);
+  border: 1px solid #37424e;
+  border-radius: 12px;
+  border-top: 2px solid #ff9f43;
+}
+
+#overviewStats > div > .card::after {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  right: -25px;
+  bottom: -35px;
+  border: 1px solid rgba(255,159,67,.13);
+  border-radius: 50%;
+}
+
+#overviewStats > div > .card h2 {
+  font-size: 34px;
+  margin: 18px 0 10px;
+}
+
+#overviewStats > div > .card p:first-child {
+  color: #a5adb7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.admin-sidebar .menu-item {
+  padding: 13px 15px;
+  margin: 6px 0;
+  font-weight: 600;
+}
+
+.admin-table-card {
+  background: #20262e;
+}
+
+@media(max-width:768px) {
+  .admin-main {
+    padding: 0 15px 25px;
+  }
+  .fuse-topbar {
+    min-height: 105px;
+  }
+  .fuse-topbar h1 {
+    font-size: 21px;
+  }
+  .fuse-topbar-right {
+    font-size: 9px;
+    padding: 8px;
+  }
+}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -876,7 +1024,7 @@ body {
     <section class="card" id="login">
 <div style="text-align: center; margin-bottom: 30px;">
   <h1 id="mainTitle" style="font-size: 28px; margin-bottom: 10px;">
-    CASTLE CONTROL CENTER
+    THE FUSEBOX
   </h1>
   <p class="info" style="letter-spacing: 2px;">
     PIN-OUT PRIVATE SYSTEM
@@ -933,6 +1081,17 @@ body {
 </aside>
 
 <main class="admin-main">
+<div class="fuse-topbar">
+  <div>
+    <div class="fuse-kicker">PIN-OUT / PRIVATE SYSTEM</div>
+    <h1>CONTROL CENTER</h1>
+    <p>Manage your digital business ecosystem.</p>
+  </div>
+  <div class="fuse-topbar-right">
+    <span class="fuse-status-dot"></span>
+    PRIVATE WORKSPACE
+  </div>
+</div>
 
 <div id="overviewPage" class="admin-page">
 
@@ -2007,5 +2166,6 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
 
 
