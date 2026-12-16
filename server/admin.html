@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -381,7 +381,484 @@ button:hover {
 }
 
 
-  </style>
+  
+/* THE FUSEBOX - CONTROL TOWER UI */
+.admin-layout {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #414954;
+  border-radius: 14px;
+  background: #20242B;
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  padding: 30px 20px;
+  background: #181C22;
+  border-right: 1px solid #414954;
+}
+
+.admin-sidebar h2 {
+  font-size: 18px;
+  letter-spacing: 1.2px;
+  margin-bottom: 38px;
+}
+
+.admin-sidebar .menu-item {
+  display: block;
+  padding: 12px 14px;
+  margin: 5px 0;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background .18s ease, color .18s ease;
+}
+
+.admin-sidebar .menu-item:hover,
+.admin-sidebar .menu-item.active {
+  background: #343B45;
+  border-left: 3px solid #FF9F43;
+  color: #F5F1E8;
+}
+
+.sidebar-label {
+  margin-top: 28px;
+  color: #FF9F43;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 34px;
+  background: #20242B;
+}
+
+.admin-main h2 {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.4px;
+}
+
+.admin-main h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-main .card,
+.admin-table-card {
+  padding: 22px;
+  border: 1px solid #414954;
+  border-radius: 12px;
+  background: #292F38;
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.admin-main .card:hover {
+  border-color: #626D79;
+  transform: translateY(-2px);
+}
+
+.admin-main .card h2 {
+  margin: 12px 0;
+  color: #FF9F43;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.admin-main .card p {
+  color: #A5ADB7;
+  font-size: 13px;
+}
+
+.admin-table-card {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.admin-table-card h3 {
+  margin-bottom: 20px;
+  color: #FF9F43;
+}
+
+.admin-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.admin-table-card th {
+  padding: 13px 15px;
+  background: #343B45;
+  color: #FF9F43;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+
+.admin-table-card td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #414954;
+  color: #E5E7EB;
+  font-size: 13px;
+}
+
+.admin-table-card tr:hover td {
+  background: rgba(255,255,255,.025);
+}
+
+.admin-main input,
+.admin-main select {
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #4B5561;
+  border-radius: 7px;
+  background: #20242B;
+  color: #F5F1E8;
+  outline: none;
+}
+
+.admin-main input:focus,
+.admin-main select:focus {
+  border-color: #FF9F43;
+  box-shadow: 0 0 0 3px rgba(255,159,67,.12);
+}
+
+.admin-main button {
+  min-height: 40px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #FF9F43;
+  color: #20242B;
+  font-weight: 750;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.admin-main button:hover {
+  background: #B7F34A;
+  transform: translateY(-1px);
+}
+
+#login {
+  max-width: 460px;
+  margin: 80px auto;
+  padding: 38px;
+  border: 1px solid #414954;
+  border-radius: 15px;
+  background: #292F38;
+  color: #F5F1E8;
+  box-shadow: 0 20px 55px rgba(0,0,0,.3);
+}
+
+#login h1 {
+  color: #FF9F43;
+  letter-spacing: 1px;
+}
+
+#login input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid #4B5561;
+  border-radius: 7px;
+  background: #20242B;
+  color: #F5F1E8;
+}
+
+#login button {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 46px;
+  border-radius: 7px;
+  background: #FF9F43;
+  color: #20242B;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: auto;
+    min-width: 0;
+    padding: 20px;
+    border-right: 0;
+    border-bottom: 1px solid #414954;
+  }
+
+  .admin-sidebar h2 {
+    margin-bottom: 18px;
+  }
+
+  .admin-main {
+    padding: 20px 14px;
+  }
+
+  .admin-main .card,
+  .admin-table-card {
+    padding: 16px;
+  }
+}
+
+
+/* FUSEBOX DASHBOARD REDESIGN */
+:root {
+  --fuse-bg: #15191f;
+  --fuse-panel: #20262e;
+  --fuse-panel-light: #29313b;
+  --fuse-orange: #ff9f43;
+  --fuse-green: #b7f34a;
+  --fuse-ivory: #f5f1e8;
+  --fuse-muted: #929daa;
+}
+
+body {
+  background: #11151b;
+  color: var(--fuse-ivory);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+#dashboard {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.admin-layout {
+  display: flex;
+  overflow: hidden;
+  min-height: calc(100vh - 48px);
+  background: var(--fuse-bg);
+  border: 1px solid #303944;
+  border-radius: 14px;
+}
+
+.admin-sidebar {
+  flex: 0 0 245px;
+  width: 245px;
+  background: #191e25;
+  border-right: 1px solid #303944;
+  padding: 30px 18px;
+}
+
+.admin-sidebar h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 36px;
+}
+
+.sidebar-label {
+  color: #778391;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin: 26px 10px 12px;
+}
+
+.admin-sidebar .menu-item {
+  display: block;
+  padding: 12px 14px;
+  margin: 5px 0;
+  color: #b8c1cc;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 7px;
+  border-left: 3px solid transparent;
+  transition: .18s ease;
+}
+
+.admin-sidebar .menu-item:hover,
+.admin-sidebar .menu-item.active {
+  color: #fff;
+  background: #2b333e;
+  border-left-color: var(--fuse-orange);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 36px;
+  background: #151a21;
+  color: var(--fuse-ivory);
+}
+
+.admin-main h2 {
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.admin-main h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-main .info {
+  color: var(--fuse-muted);
+}
+
+.admin-main .card,
+.admin-table-card {
+  background: var(--fuse-panel);
+  color: var(--fuse-ivory);
+  border: 1px solid #303944;
+  border-radius: 11px;
+  box-shadow: none;
+  padding: 22px;
+}
+
+#overviewStats > div > .card,
+#siteStats > div > .card {
+  min-height: 125px;
+  border-top: 3px solid var(--fuse-orange);
+}
+
+#overviewStats h2,
+#siteStats h2,
+#visitorPage h2 {
+  color: var(--fuse-green);
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.admin-table-card h3 {
+  color: var(--fuse-orange);
+  margin-bottom: 20px;
+}
+
+.admin-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--fuse-ivory);
+}
+
+.admin-table-card th {
+  background: #303945;
+  color: var(--fuse-orange);
+  padding: 13px;
+  text-align: left;
+  border-color: #414b57;
+  font-size: 12px;
+}
+
+.admin-table-card td {
+  padding: 13px;
+  border-color: #303944;
+  color: #dce2e9;
+  font-size: 13px;
+}
+
+.admin-table-card tr:hover td {
+  background: #29313b;
+}
+
+.admin-main input,
+.admin-main select {
+  background: #171d24;
+  color: #f5f1e8;
+  border: 1px solid #414b57;
+  border-radius: 7px;
+  padding: 11px 13px;
+}
+
+.admin-main input:focus,
+.admin-main select:focus {
+  outline: none;
+  border-color: var(--fuse-orange);
+}
+
+.admin-main button {
+  background: var(--fuse-orange);
+  color: #171b20;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.admin-main button:hover {
+  background: var(--fuse-green);
+  transform: translateY(-1px);
+}
+
+.site-tabs {
+  flex-wrap: wrap;
+}
+
+.site-tabs button {
+  background: #303945;
+  color: #e7ebef;
+}
+
+.site-tabs button:hover {
+  background: var(--fuse-orange);
+  color: #171b20;
+}
+
+#siteRegistration {
+  background: #20262e;
+  border-color: #414b57 !important;
+  border-radius: 10px !important;
+}
+
+#login {
+  background: #20262e;
+  color: var(--fuse-ivory);
+  border: 1px solid #414b57;
+  border-radius: 14px;
+  max-width: 440px;
+}
+
+#login input {
+  background: #171d24;
+  color: white;
+  border: 1px solid #414b57;
+  border-radius: 7px;
+}
+
+#login button {
+  background: var(--fuse-orange);
+  color: #171b20;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 8px;
+  }
+
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    flex-basis: auto;
+    padding: 20px 14px;
+  }
+
+  .admin-main {
+    padding: 20px 14px;
+  }
+}
+
+</style>
 
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#20242B">
@@ -1530,3 +2007,5 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
+
