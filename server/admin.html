@@ -1439,7 +1439,7 @@ body {
 </tr>
         </thead>
         <tbody id="integratedSiteTable">
-          <tr><td colspan="3">사이트 정보를 불러오는 중입니다.</td></tr>
+          <tr><td colspan="8">사이트 정보를 불러오는 중입니다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1895,49 +1895,51 @@ async function loadOverviewStats() {
 
 
     async function loadSites() {
-      const response = await fetch(
-        "https://name-tec-server.onrender.com/api/admin/sites",
-        {
-          headers: {
-            Authorization: "Bearer " + adminToken
-          }
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        document.getElementById("siteMessage").textContent =
-          data.message || "사이트 목록을 불러오지 못했습니다.";
-        return;
+  const response = await fetch(
+    "https://name-tec-server.onrender.com/api/admin/sites",
+    {
+      headers: {
+        Authorization: "Bearer " + adminToken
       }
-
-      const select = document.getElementById("siteSelect");
-      select.innerHTML = '<option value="">사이트 선택</option>';
-
-      const menu = document.getElementById("managedSiteMenu");
-      menu.innerHTML = "";
-
-      data.sites.forEach(site => {
-        const option = document.createElement("option");
-        option.value = site.id;
-        option.textContent = site.name;
-        select.appendChild(option);
-
-        if (site.slug === "pin-out") return;
-
-        const link = document.createElement("a");
-        link.href = "#";
-        link.className = "menu-item";
-        link.textContent = "🌐 " + site.name;
-        link.onclick = function () {
-          openManagedSite(site.name, link);
-          return false;
-        };
-
-        menu.appendChild(link);
-      });
     }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    document.getElementById("siteMessage").textContent =
+      data.message || "사이트 목록을 불러오지 못했습니다.";
+    return;
+  }
+
+  const select = document.getElementById("siteSelect");
+  select.innerHTML = '<option value="">사이트 선택</option>';
+
+  const menu = document.getElementById("managedSiteMenu");
+  menu.innerHTML = "";
+
+  data.sites.forEach(site => {
+    const option = document.createElement("option");
+    option.value = site.id;
+    option.textContent = site.name;
+    select.appendChild(option);
+
+    if (site.slug === "pin-out") return;
+
+    const link = document.createElement("a");
+    link.href = "#";
+    link.className = "menu-item";
+    link.textContent = "▣ " + site.name;
+    link.onclick = function () {
+      openManagedSite(site.name, link);
+      return false;
+    };
+
+    menu.appendChild(link);
+  });
+
+  renderFuseboxSites(data.sites);
+}
 async function registerSite() {
   const name = document.getElementById("newSiteName").value.trim();
   const slug = document.getElementById("newSiteSlug").value.trim();
