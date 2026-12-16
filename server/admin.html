@@ -440,15 +440,7 @@ button:hover {
 
 <p class="sidebar-label">SITE MANAGEMENT</p>
 
-<a href="#" class="menu-item"
-   onclick="openManagedSite('NAME-TEC', this); return false;">
-  🌐 NAME-TEC
-</a>
-
-<a href="#" class="menu-item"
-   onclick="openManagedSite('PIN-OUT', this); return false;">
-  🌐 PIN-OUT
-</a>
+<div id="managedSiteMenu"></div>
 
 <a href="#" class="menu-item"
    onclick="showAdminPage('sites', this); return false;">
@@ -969,12 +961,29 @@ async function loadOverviewStats() {
       }
 
       const select = document.getElementById("siteSelect");
+      select.innerHTML = '<option value="">사이트 선택</option>';
+
+      const menu = document.getElementById("managedSiteMenu");
+      menu.innerHTML = "";
 
       data.sites.forEach(site => {
         const option = document.createElement("option");
         option.value = site.id;
         option.textContent = site.name;
         select.appendChild(option);
+
+        if (site.slug === "pin-out") return;
+
+        const link = document.createElement("a");
+        link.href = "#";
+        link.className = "menu-item";
+        link.textContent = "🌐 " + site.name;
+        link.onclick = function () {
+          openManagedSite(site.name, link);
+          return false;
+        };
+
+        menu.appendChild(link);
       });
     }
 async function registerSite() {
