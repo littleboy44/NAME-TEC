@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -1145,6 +1145,83 @@ body {
   .fuse-quick-grid {grid-template-columns:1fr;}
   #overviewStats > div {grid-template-columns:1fr !important;}
 }
+
+/* FUSEBOX OPERATIONS DASHBOARD */
+.fuse-section-heading,.fuse-panel-heading {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;margin:34px 0 16px;
+}
+.fuse-section-heading h3,.fuse-panel-heading h3 {
+  margin:7px 0 5px;color:#f4f0e8;font-size:20px;
+}
+.fuse-section-heading p,.fuse-page-heading p {
+  margin:0;color:#92969d;font-size:13px;
+}
+.fuse-site-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;margin-bottom:30px;
+}
+.fuse-site-card {
+  position:relative;text-align:left;padding:22px;border:1px solid #343a40;
+  border-radius:13px;background:linear-gradient(145deg,#20262c,#171c21);
+  color:#f4f0e8;cursor:pointer;transition:.2s;min-height:130px;
+}
+.fuse-site-card:hover {
+  border-color:#e58b36;transform:translateY(-3px);
+  background:linear-gradient(145deg,#292e33,#1b2025);
+}
+.fuse-site-card .site-symbol {
+  display:inline-flex;width:35px;height:35px;align-items:center;
+  justify-content:center;border-radius:9px;background:#3b2b1d;
+  color:#f2a04d;font-weight:800;margin-bottom:15px;
+}
+.fuse-site-card strong {display:block;font-size:16px;margin-bottom:7px}
+.fuse-site-card small {color:#9299a0;font-size:12px}
+.fuse-empty-state {
+  padding:25px;border:1px dashed #41474d;border-radius:12px;
+  color:#9299a0;text-align:center;
+}
+.fuse-outline-button {
+  border:1px solid #555d64;background:#252b31;color:#f1a253;
+  border-radius:8px;padding:10px 14px;cursor:pointer;font-size:12px;
+}
+.fuse-outline-button:hover {border-color:#e58b36;background:#302820}
+.fuse-page-heading {margin:12px 0 28px}
+.fuse-page-heading h2 {font-size:27px;color:#f4f0e8;margin:8px 0}
+.fuse-stat-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:14px;margin-bottom:26px;
+}
+.fuse-stat-card {
+  background:linear-gradient(145deg,#242b31,#1b2025);
+  border:1px solid #343b42;border-radius:12px;padding:21px;
+}
+.fuse-stat-card span,.fuse-stat-card small {display:block;color:#9ba1a7;font-size:12px}
+.fuse-stat-card strong {
+  display:block;color:#f1a253;font-size:29px;margin:13px 0 8px;
+}
+.fuse-panel {
+  background:#1c2228;border:1px solid #343b42;border-radius:13px;
+  padding:20px;margin-bottom:25px;
+}
+.fuse-panel-heading {margin:0 0 17px}
+.fuse-table-wrap {overflow-x:auto}
+.fuse-table {width:100%;border-collapse:collapse;color:#e8e9e9;font-size:13px}
+.fuse-table th,.fuse-table td {
+  padding:14px 12px;text-align:left;border-bottom:1px solid #343b42;
+}
+.fuse-table th {color:#9da4aa;font-weight:600}
+.fuse-table td {color:#e5e7e8}
+.fuse-table button {
+  border:1px solid #66503a;background:#30271f;color:#f1a253;
+  border-radius:7px;padding:7px 11px;cursor:pointer;
+}
+@media(max-width:700px) {
+  .fuse-section-heading,.fuse-panel-heading {align-items:flex-start;flex-direction:column}
+  .fuse-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fuse-stat-card {padding:15px}
+  .fuse-stat-card strong {font-size:23px}
+}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1292,12 +1369,73 @@ body {
     <span class="fuse-arrow">→</span>
   </button>
 </div>
+<div class="fuse-section-heading">
+  <div>
+    <span class="fuse-eyebrow">CONNECTED SERVICES</span>
+    <h3>운영 중인 서비스</h3>
+    <p>등록된 사이트를 선택해 개별 운영 현황으로 이동합니다.</p>
+  </div>
+  <button class="fuse-outline-button" onclick="showAdminPage('allManagement', document.querySelector('.admin-sidebar a[onclick*=allManagement]'))">통합 관리 보기 →</button>
+</div>
+<div id="overviewSiteGrid" class="fuse-site-grid">
+  <div class="fuse-empty-state">등록된 사이트 정보를 불러오는 중입니다.</div>
+</div>
 <div class="fuse-bottom-label">
   <span>PIN-OUT</span>
   <span>PRIVATE BUSINESS CONTROL SYSTEM</span>
 </div>
 </div>
 
+<div id="allManagementPage" class="admin-page" style="display:none;">
+  <div class="fuse-page-heading">
+    <span class="fuse-eyebrow">GLOBAL OPERATIONS</span>
+    <h2>통합 통계 관리</h2>
+    <p>PIN-OUT 서비스 전체의 운영 지표와 등록 사이트를 통합 관리합니다.</p>
+  </div>
+
+  <div class="fuse-stat-grid">
+    <div class="fuse-stat-card">
+      <span>전체 회원</span>
+      <strong id="globalMemberCount">0명</strong>
+      <small>전체 서비스 누적 회원</small>
+    </div>
+    <div class="fuse-stat-card">
+      <span>등록 사이트</span>
+      <strong id="globalSiteCount">0개</strong>
+      <small>관리 시스템 등록 기준</small>
+    </div>
+    <div class="fuse-stat-card">
+      <span>전체 결제</span>
+      <strong id="globalPaymentCount">0건</strong>
+      <small>전체 서비스 누적 결제</small>
+    </div>
+    <div class="fuse-stat-card">
+      <span>이용권 변경</span>
+      <strong id="globalCreditCount">0건</strong>
+      <small>전체 서비스 변경 기록</small>
+    </div>
+  </div>
+
+  <div class="fuse-panel">
+    <div class="fuse-panel-heading">
+      <div>
+        <span class="fuse-eyebrow">SITE DIRECTORY</span>
+        <h3>전체 사이트 목록</h3>
+      </div>
+      <button class="fuse-outline-button" onclick="loadSites(); loadOverviewStats();">새로고침 ↻</button>
+    </div>
+    <div class="fuse-table-wrap">
+      <table class="fuse-table">
+        <thead>
+          <tr><th>사이트</th><th>식별 주소</th><th>관리</th></tr>
+        </thead>
+        <tbody id="integratedSiteTable">
+          <tr><td colspan="3">사이트 정보를 불러오는 중입니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 <div id="sitesPage" class="admin-page" style="display:none;">
 <div id="siteSelection">
 
@@ -1738,6 +1876,7 @@ async function loadOverviewStats() {
     document.getElementById("totalSiteCount").textContent =
       data.stats.totalSites + "개";
 
+    syncFuseboxGlobalStats(data.stats);
     document.getElementById("overviewStats").style.display = "block";
 
   } catch (error) {
@@ -1992,52 +2131,119 @@ function showSiteTab(tab) {
   }
 }
 
+function renderFuseboxSites(sites) {
+  const grid = document.getElementById("overviewSiteGrid");
+  const table = document.getElementById("integratedSiteTable");
+  if (!grid || !table) return;
+
+  const visibleSites = (sites || []).filter(site => site.slug !== "pin-out");
+
+  grid.innerHTML = "";
+  table.innerHTML = "";
+
+  if (!visibleSites.length) {
+    grid.innerHTML = '<div class="fuse-empty-state">등록된 사이트가 없습니다.</div>';
+    table.innerHTML = '<tr><td colspan="3">등록된 사이트가 없습니다.</td></tr>';
+    return;
+  }
+
+  visibleSites.forEach(site => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "fuse-site-card";
+    card.innerHTML = '<span class="site-symbol">F</span>';
+    const name = document.createElement("strong");
+    name.textContent = site.name;
+    const slug = document.createElement("small");
+    slug.textContent = "/" + site.slug;
+    card.append(name, slug);
+    card.addEventListener("click", () => { const link = Array.from(document.querySelectorAll("#managedSiteMenu a")).find(a => a.textContent.includes(site.name)); openManagedSite(site.name, link); });
+    grid.appendChild(card);
+
+    const tr = document.createElement("tr");
+    const nameCell = document.createElement("td");
+    nameCell.textContent = site.name;
+    const slugCell = document.createElement("td");
+    slugCell.textContent = site.slug;
+    const actionCell = document.createElement("td");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "사이트 관리 →";
+    button.addEventListener("click", () => { const link = Array.from(document.querySelectorAll("#managedSiteMenu a")).find(a => a.textContent.includes(site.name)); openManagedSite(site.name, link); });
+    actionCell.appendChild(button);
+    tr.append(nameCell, slugCell, actionCell);
+    table.appendChild(tr);
+  });
+}
+
+function syncFuseboxGlobalStats(stats) {
+  if (!stats) return;
+  const values = {
+    globalMemberCount: [stats.totalMembers, "명"],
+    globalSiteCount: [stats.totalSites, "개"],
+    globalPaymentCount: [stats.totalPayments, "건"],
+    globalCreditCount: [stats.totalCreditLogs, "건"]
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = Number(value[0] || 0).toLocaleString("ko-KR") + value[1];
+  });
+}
 function showAdminPage(page, clickedMenu) {
+  document.querySelectorAll(".menu-item").forEach(item => item.classList.remove("active"));
+  if (clickedMenu) clickedMenu.classList.add("active");
 
+  if (["members", "payments", "credits"].includes(page) &&
+      !document.getElementById("siteSelect").value) {
+    alert("먼저 관리할 사이트를 선택해 주세요.");
+    return;
+  }
 
-  document.querySelectorAll(".menu-item").forEach(item => {
-    item.classList.remove("active");
+  const pages = {
+    overviewPage: page === "overview",
+    allManagementPage: page === "allManagement",
+    sitesPage: page === "sites"
+  };
+
+  Object.entries(pages).forEach(([id, visible]) => {
+    document.getElementById(id).style.display = visible ? "block" : "none";
   });
 
-  clickedMenu.classList.add("active");
-
-  if (page === "overview") {
-    returnToOverview();   
-  }
-
-  if (page === "sites" || page === "members" ||
-      page === "payments" || page === "credits") {
-    if (page !== "sites" && !document.getElementById("siteSelect").value) {
-      alert("먼저 관리할 사이트를 선택해 주세요.");
-      return;
-    }
-  }
-
-document.getElementById("overviewPage").style.display =
-  page === "overview" ? "block" : "none";
-
-document.getElementById("overviewStats").style.display =
-  page === "overview" ? "block" : "none";
-
-document.getElementById("sitesPage").style.display =
-  page === "sites" ? "block" : "none";
+  document.getElementById("overviewStats").style.display =
+    page === "overview" ? "block" : "none";
 
   document.getElementById("siteRegistration").style.display =
     page === "sites" ? "block" : "none";
 
-  document.getElementById("siteStats").style.display =
-    page === "members" || page === "payments" ? "block" : "none";
+  document.getElementById("siteSelection").style.display =
+    page === "sites" ? "block" : "none";
 
+  const siteTabPage = ["members", "payments", "credits"].includes(page);
+  document.getElementById("siteStats").style.display =
+    siteTabPage ? "block" : "none";
   document.getElementById("siteManagement").style.display =
-    page === "members" || page === "payments" ? "block" : "none";
+    siteTabPage ? "block" : "none";
 
   document.getElementById("memberPage").style.display =
     page === "members" ? "block" : "none";
-
-document.getElementById("paymentPage").style.display =
+  document.getElementById("paymentPage").style.display =
     page === "payments" ? "block" : "none";
-}
+  document.getElementById("creditPage").style.display =
+    page === "credits" ? "block" : "none";
 
+  if (page === "overview") {
+    document.getElementById("siteSelect").value = "";
+    document.getElementById("siteStats").style.display = "none";
+    document.getElementById("siteManagement").style.display = "none";
+    document.getElementById("backToOverview").style.display = "none";
+  }
+
+  if (page === "allManagement") {
+    loadOverviewStats();
+    loadSites();
+  }
+}
 async function selectSite() {
   const select = document.getElementById("siteSelect");
   const siteMessage = document.getElementById("siteMessage");
