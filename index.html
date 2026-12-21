@@ -3222,6 +3222,61 @@ for (const [language, entries] of Object.entries(NAME_TEC_ALL_LANGUAGE_DETAILS_2
   }
 }
 
+
+// NAME_TEC_COMPLETE_DETAIL_SCHEMA_20261221
+(function () {
+  for (const [language, groups] of Object.entries(multiLanguageNameBank)) {
+    if (!multiLanguageInfoBank[language]) {
+      multiLanguageInfoBank[language] = {};
+    }
+
+    const bank = multiLanguageInfoBank[language];
+
+    const genderMap = {};
+
+    for (const name of (groups.f || [])) {
+      genderMap[name] = "female";
+    }
+
+    for (const name of (groups.m || [])) {
+      genderMap[name] = "male";
+    }
+
+    for (const name of (groups.any || [])) {
+      genderMap[name] = "unisex";
+    }
+
+    for (const [name, gender] of Object.entries(genderMap)) {
+      if (!bank[name]) continue;
+
+      const info = bank[name];
+
+      info.gender = gender;
+
+      const genderLabel = {
+        female: "??? ??",
+        male: "??? ??",
+        unisex: "?? ?? ??"
+      }[gender];
+
+      info.type = genderLabel;
+
+      const pronunciation = info.pronunciation || "?? ?? ???";
+      const meaning = info.meaning || "??? ??? ??? ???? ?? ??? ? ????.";
+      const origin = info.origin || "??? ?? ?? ?? ??";
+
+      info.description =
+        `${name}?(?) ${pronunciation}?? ????. ` +
+        `??: ${meaning}. ?? ? ?? ???: ${origin}. ` +
+        `?? ??: ${genderLabel}.`;
+
+      info.pronunciation = pronunciation;
+      info.meaning = meaning;
+      info.origin = origin;
+    }
+  }
+})();
+
 function getNameInfo(name, category, language) {
   const escapeHTML = (value) => String(value ?? "")
     .replace(/&/g, "&amp;")
