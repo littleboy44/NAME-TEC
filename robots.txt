@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://name-tec.pages.dev/sitemap.xml
