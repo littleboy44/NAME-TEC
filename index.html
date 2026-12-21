@@ -3277,6 +3277,100 @@ for (const [language, entries] of Object.entries(NAME_TEC_ALL_LANGUAGE_DETAILS_2
   }
 })();
 
+
+// NAME_TEC_ALL_NAMES_DETAIL_REBUILD_20261221
+(function () {
+  const languageLabels = {
+    japanese: "????",
+    french: "?????",
+    german: "????",
+    italian: "??????",
+    spanish: "?????",
+    latin: "????",
+    greek: "?????",
+    korean: "????",
+    chinese: "????",
+    arabic: "????",
+    russian: "?????",
+    portuguese: "??????",
+    dutch: "??????",
+    hindi: "?? ????",
+    thai: "????",
+    vietnamese: "?????",
+    turkish: "??????",
+    swedish: "?????",
+    norwegian: "??????",
+    polish: "?????",
+    ukrainian: "???????",
+    romanian: "??????",
+    czech: "????",
+    hungarian: "?????",
+    indonesian: "???????",
+    filipino: "?????"
+  };
+
+  let total = 0;
+  let created = 0;
+  let updated = 0;
+
+  for (const [language, groups] of Object.entries(multiLanguageNameBank)) {
+    const bank = multiLanguageInfoBank[language] ||
+      (multiLanguageInfoBank[language] = {});
+
+    const languageLabel = languageLabels[language] || language;
+
+    const genderGroups = [
+      ["f", "female", "??? ??"],
+      ["m", "male", "??? ??"],
+      ["any", "unisex", "?? ?? ??"]
+    ];
+
+    for (const [groupKey, gender, genderLabel] of genderGroups) {
+      const names = Array.isArray(groups[groupKey]) ? groups[groupKey] : [];
+
+      for (const name of names) {
+        if (!name || typeof name !== "string") continue;
+
+        total++;
+
+        const existed = Boolean(bank[name]);
+        const info = bank[name] || {};
+
+        if (!existed) created++;
+
+        const pronunciation =
+          info.pronunciation || "?? ?? ?? ??";
+
+        const meaning =
+          info.meaning || "??? ?? ?? ??";
+
+        const origin =
+          info.origin || `${languageLabel}. ?? ?? ?? ??`;
+
+        info.pronunciation = pronunciation;
+        info.meaning = meaning;
+        info.origin = origin;
+        info.gender = gender;
+        info.type = genderLabel;
+
+        info.description =
+          `${name}?(?) ${languageLabel}?? ???? ?????. ` +
+          `??: ${pronunciation}. ` +
+          `??? ??: ${meaning}. ` +
+          `?? ? ??? ??: ${origin}. ` +
+          `?? ??: ${genderLabel}.`;
+
+        bank[name] = info;
+        updated++;
+      }
+    }
+  }
+
+  console.log("?? ?? ??:", total);
+  console.log("? ?? ?? ??:", created);
+  console.log("?? ?? ??:", updated);
+})();
+
 function getNameInfo(name, category, language) {
   const escapeHTML = (value) => String(value ?? "")
     .replace(/&/g, "&amp;")
