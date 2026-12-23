@@ -1115,6 +1115,64 @@ body.sidebar-collapsed .sidebar-profile {
 }
 </style>
 
+
+<style id="nametec-sidebar-hover">
+@media (min-width: 761px) {
+  #sidebar {
+    width: 70px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    transition: width .25s ease, padding .25s ease;
+  }
+  .main-content {
+    margin-left: 70px !important;
+    transition: margin-left .25s ease;
+  }
+  #sidebar .sidebar-logo,
+  #sidebar .profile-info,
+  #sidebar .sidebar-label {
+    display: none !important;
+  }
+  #sidebar .sidebar-profile,
+  #sidebar .sidebar-item {
+    justify-content: center !important;
+  }
+  #sidebar .sidebar-profile {
+    padding: 8px 0 !important;
+    background: transparent !important;
+  }
+  #sidebar .sidebar-toggle {
+    display: none !important;
+  }
+  body.sidebar-hover-expanded #sidebar {
+    width: 245px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  body.sidebar-hover-expanded .main-content {
+    margin-left: 245px !important;
+  }
+  body.sidebar-hover-expanded #sidebar .sidebar-logo,
+  body.sidebar-hover-expanded #sidebar .profile-info,
+  body.sidebar-hover-expanded #sidebar .sidebar-label {
+    display: initial !important;
+  }
+  body.sidebar-hover-expanded #sidebar .sidebar-profile,
+  body.sidebar-hover-expanded #sidebar .sidebar-item {
+    justify-content: flex-start !important;
+  }
+  body.sidebar-hover-expanded #sidebar .sidebar-profile {
+    padding: 13px 10px !important;
+    background: #f5eadc !important;
+  }
+}
+@media (max-width: 760px) {
+  #sidebar .sidebar-toggle {
+    display: block !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="loading-screen" id="loadingScreen" aria-label="NAME-TEC 로딩 중" role="status">
@@ -4104,14 +4162,8 @@ function updateAuthButton() {
 
   const sidebarName = document.getElementById("sidebarUserName");
   const sidebarStatus = document.getElementById("sidebarUserStatus");
-  if (sidebarName) {
-    sidebarName.textContent = user
-      ? (user.name || user.username || user.email || "? ???")
-      : "? ???";
-  }
-  if (sidebarStatus) {
-    sidebarStatus.textContent = user ? (user.email || "????") : "??? / ????";
-  }
+  if (sidebarName) sidebarName.textContent = "\uB0B4 \uD504\uB85C\uD544";
+  if (sidebarStatus) sidebarStatus.textContent = "\uACC4\uC815 \uAD00\uB9AC";
 
 }
 
@@ -4466,6 +4518,17 @@ window.addEventListener("load", function () {
   } else {
     console.error("sidebarToggle 버튼을 찾을 수 없습니다.");
   }
+
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    sidebar.addEventListener("mouseenter", () => {
+      document.body.classList.add("sidebar-hover-expanded");
+    });
+    sidebar.addEventListener("mouseleave", () => {
+      document.body.classList.remove("sidebar-hover-expanded");
+    });
+  }
+
 });
 
 </script>
