@@ -1143,7 +1143,7 @@ body.sidebar-collapsed .sidebar-profile {
 </button>
   </div>
 
-  <div class="sidebar-profile">
+  <div class="sidebar-profile" role="button" tabindex="0" onclick="openProfile()" onkeydown="if(event.key==='Enter')openProfile()" style="cursor:pointer;">
     <div class="profile-icon">
   <svg viewBox="0 0 64 64" width="25" height="25"
        fill="none" stroke="#80654D"
@@ -1154,34 +1154,18 @@ body.sidebar-collapsed .sidebar-profile {
 </div>
     <div class="profile-info">
       <strong id="sidebarUserName">내 프로필</strong>
-      <span>로그인 / 회원가입</span>
+      <span id="sidebarUserStatus">로그인 / 회원가입</span>
     </div>
   </div>
 
   <nav class="sidebar-menu">
-    <button class="sidebar-item active" onclick="showSidebarPage('home')">
-      <span class="sidebar-icon">⌂</span>
-      <span class="sidebar-label">홈</span>
+    <button class="sidebar-item" onclick="openProfile()">
+      <span class="sidebar-icon">&#9673;</span>
+      <span class="sidebar-label">&#45236; &#54532;&#47196;&#54596;</span>
     </button>
-    <button class="sidebar-item" onclick="showSidebarPage('generator')">
-      <span class="sidebar-icon">✦</span>
-      <span class="sidebar-label">이름 만들기</span>
-    </button>
-    <button class="sidebar-item" onclick="showSidebarPage('saved')">
-      <span class="sidebar-icon">♡</span>
-      <span class="sidebar-label">저장한 이름</span>
-    </button>
-    <button class="sidebar-item" onclick="showSidebarPage('history')">
-      <span class="sidebar-icon">◷</span>
-      <span class="sidebar-label">생성 기록</span>
-    </button>
-    <button class="sidebar-item" onclick="showSidebarPage('credits')">
-      <span class="sidebar-icon">◈</span>
-      <span class="sidebar-label">이용권 관리</span>
-    </button>
-    <button class="sidebar-item" onclick="showSidebarPage('settings')">
-      <span class="sidebar-icon">⚙</span>
-      <span class="sidebar-label">설정</span>
+    <button class="sidebar-item active" onclick="showSidebarPage('generator')">
+      <span class="sidebar-icon">&#10022;</span>
+      <span class="sidebar-label">&#51060;&#47492; &#47564;&#46308;&#44592;</span>
     </button>
   </nav>
 </aside>
@@ -1455,6 +1439,39 @@ body.sidebar-collapsed .sidebar-profile {
 </div>
 
 
+
+
+<div id="page-profile" class="app-page" style="display:none;">
+<section class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">MY PROFILE</div><h2>&#45236; &#54532;&#47196;&#54596;</h2></div>
+    <p>&#44228;&#51221;&#44284; &#51060;&#47492; &#54876;&#46041;&#51012; &#44288;&#47532;&#54616;&#49464;&#50836;.</p>
+  </div>
+  <div class="panel" style="margin-bottom:22px;">
+    <div class="origin-status">ACCOUNT</div>
+    <h2 id="profileAccountName">-</h2>
+    <p id="profileAccountEmail" class="hint">-</p>
+    <p>&#48372;&#50976; &#51060;&#50857;&#44428;: <strong id="profileCredits">0</strong></p>
+  </div>
+  <div class="panel" style="margin-bottom:22px;">
+    <div class="origin-status">SAVED NAMES</div>
+    <h2>&#51200;&#51109;&#54620; &#51060;&#47492;</h2>
+    <div id="profileSavedNames"></div>
+  </div>
+  <div class="panel" style="margin-bottom:22px;">
+    <div class="origin-status">GENERATION HISTORY</div>
+    <h2>&#51060;&#47492; &#49373;&#49457; &#44592;&#47197;</h2>
+    <div id="profileGenerationHistory"></div>
+    <button class="btn" style="margin-top:12px;" onclick="clearGenerationHistory()">&#44592;&#47197; &#49325;&#51228;</button>
+  </div>
+  <div class="panel">
+    <div class="origin-status">ACCOUNT SETTINGS</div>
+    <h2>&#44228;&#51221; &#49444;&#51221;</h2>
+    <button class="btn" onclick="showSidebarPage('credits')">&#51060;&#50857;&#44428; &#44288;&#47532;</button>
+    <button class="btn" style="margin-left:8px;" onclick="logout()">&#47196;&#44536;&#50500;&#50883;</button>
+  </div>
+</section>
+</div>
 
 </main>
 
@@ -2924,6 +2941,15 @@ while(chosen.length < resultLimit && chosen.length < pool.length){
   window.lastGeneratedNames = [...chosen];
   window.lastGeneratedCategory = category;
 
+  const generationHistory = JSON.parse(localStorage.getItem("nametec_generation_history") || "[]");
+  generationHistory.unshift({
+    names: [...chosen],
+    category,
+    createdAt: Date.now()
+  });
+  localStorage.setItem("nametec_generation_history", JSON.stringify(generationHistory.slice(0, 30)));
+
+
   // 결과 영역에 로딩 표시
   resultArea.innerHTML = `
     <div class="name-loading" style="text-align:center; padding:55px 15px;">
@@ -4020,8 +4046,17 @@ ${premiumNames.length > 0 ? `
   }
 }
 renderExplorerHistory();
-function saveName(n){let saved=JSON.parse(localStorage.getItem("nametec_saved")||"[]");if(!saved.includes(n))saved.push(n);localStorage.setItem("nametec_saved",JSON.stringify(saved));toast(n+" 이름을 저장했어요.")}
-function openModal(type){const title=document.getElementById("modalTitle"),content=document.getElementById("modalContent");document.getElementById("modalBackdrop").classList.add("show");if(type==="auth"){title.textContent="로그인 / 회원가입";content.innerHTML=`<p style="color:var(--muted);font-size:14px">데모용 화면입니다. 실제 계정 생성이나 인증은 아직 연결되지 않았어요.</p><div class="field"><label>이메일</label><input id="demoEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>비밀번호</label><input id="demoPassword" type="password" placeholder="8자 이상"></div><div style="display:flex;gap:10px;">
+
+function saveName(n) {
+  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
+  if (!saved.includes(n)) saved.push(n);
+  localStorage.setItem("nametec_saved", JSON.stringify(saved));
+  toast(n + " ??? ?????.");
+  if (document.getElementById("page-profile")?.style.display !== "none") {
+    renderProfilePage();
+  }
+}
+function openModal(type){const title=document.getElementById("modalTitle"),content=document.getElementById("modalContent");document.getElementById("modalBackdrop").classList.add("show");if(type==="auth"){title.textContent="로그인 / 회원가입";content.innerHTML=`<p style="color:var(--muted);font-size:14px">계정에 로그인하거나 새 계정을 만들 수 있습니다.</p><div class="field"><label>이메일</label><input id="demoEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>비밀번호</label><input id="demoPassword" type="password" placeholder="8자 이상"></div><div style="display:flex;gap:10px;">
   <button class="btn" style="width:50%" onclick="demoAuth()">로그인</button>
   <button class="btn" style="width:50%" onclick="demoRegister()">회원가입</button>
 </div>
@@ -4066,6 +4101,18 @@ function updateAuthButton() {
       ? credits + "회"
       : "로그인 필요";
   }
+
+  const sidebarName = document.getElementById("sidebarUserName");
+  const sidebarStatus = document.getElementById("sidebarUserStatus");
+  if (sidebarName) {
+    sidebarName.textContent = user
+      ? (user.name || user.username || user.email || "? ???")
+      : "? ???";
+  }
+  if (sidebarStatus) {
+    sidebarStatus.textContent = user ? (user.email || "????") : "??? / ????";
+  }
+
 }
 
 function logout() {
@@ -4326,48 +4373,89 @@ function toggleSidebar() {
 }
 
 // 사이드바 메뉴 이동
+
 function showSidebarPage(page) {
   const pageMap = {
     home: "page-home",
     generator: "page-generator",
-    credits: "page-credits"
+    credits: "page-credits",
+    profile: "page-profile"
   };
 
-  // 아직 준비되지 않은 기능
-  if (!pageMap[page]) {
-    alert("해당 기능은 준비 중입니다.");
-    return;
+  if (!pageMap[page]) return;
+
+  if (page === "profile") {
+    const user = JSON.parse(localStorage.getItem("nametec_user") || "null");
+    if (!user) {
+      openModal("auth");
+      return;
+    }
+    renderProfilePage();
   }
 
-  // 모든 화면 숨기기
-  document.querySelectorAll(".app-page").forEach(el => {
-    el.style.display = "none";
-  });
+  document.querySelectorAll(".app-page").forEach(el => el.style.display = "none");
+  const target = document.getElementById(pageMap[page]);
+  if (target) target.style.display = "";
 
-  // 선택한 화면 표시
-  const targetPage = document.getElementById(pageMap[page]);
+  document.querySelectorAll(".sidebar-item").forEach(el => el.classList.remove("active"));
+  const clicked = [...document.querySelectorAll(".sidebar-item")].find(el =>
+    (el.getAttribute("onclick") || "").includes("'" + page + "'")
+  );
+  clicked?.classList.add("active");
 
-  if (targetPage) {
-    targetPage.style.display = "";
-  }
-
-  // 사이드바 활성 메뉴 변경
-  document.querySelectorAll(".sidebar-item").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  const clickedItem = [...document.querySelectorAll(".sidebar-item")]
-    .find(item => item.getAttribute("onclick")?.includes(`'${page}'`));
-
-  clickedItem?.classList.add("active");
-
-  // 모바일에서 메뉴 선택 후 사이드바 닫기
   if (window.innerWidth <= 760) {
     document.body.classList.remove("sidebar-mobile-open");
   }
-
-  // 화면 맨 위로 이동
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openProfile() {
+  showSidebarPage("profile");
+}
+
+function renderProfilePage() {
+  const user = JSON.parse(localStorage.getItem("nametec_user") || "null");
+  if (!user) return;
+
+  document.getElementById("profileAccountName").textContent =
+    user.name || user.username || user.email || "NAME-TEC";
+  document.getElementById("profileAccountEmail").textContent = user.email || "";
+  document.getElementById("profileCredits").textContent =
+    (Number(user.credits) || 0) + "?";
+
+  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
+  document.getElementById("profileSavedNames").innerHTML = saved.length
+    ? saved.map((name, i) =>
+        `<div style="display:flex;justify-content:space-between;padding:10px 0;">
+          <strong>${escapeHTML(String(name))}</strong>
+          <button class="btn" onclick="removeSavedName(${i})">??</button>
+        </div>`
+      ).join("")
+    : '<p class="hint">??? ??? ????.</p>';
+
+  const history = JSON.parse(localStorage.getItem("nametec_generation_history") || "[]");
+  document.getElementById("profileGenerationHistory").innerHTML = history.length
+    ? history.map(item => {
+        const names = (item.names || []).map(n => escapeHTML(String(n))).join(", ");
+        const date = new Date(item.createdAt).toLocaleString("ko-KR");
+        return `<div style="padding:12px 0;border-bottom:1px solid #ddd;">
+          <strong>${names}</strong><p class="hint">${escapeHTML(String(item.category || ""))} ? ${date}</p>
+        </div>`;
+      }).join("")
+    : '<p class="hint">?? ?? ??? ????.</p>';
+}
+
+function removeSavedName(index) {
+  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
+  saved.splice(index, 1);
+  localStorage.setItem("nametec_saved", JSON.stringify(saved));
+  renderProfilePage();
+}
+
+function clearGenerationHistory() {
+  if (!confirm("?? ??? ?? ??????")) return;
+  localStorage.removeItem("nametec_generation_history");
+  renderProfilePage();
 }
 
 window.addEventListener("load", function () {
