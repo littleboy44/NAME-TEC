@@ -1217,15 +1217,29 @@ body.sidebar-collapsed .sidebar-profile {
   </div>
 
   <nav class="sidebar-menu">
-    <button class="sidebar-item" onclick="openProfile()">
-      <span class="sidebar-icon">&#9673;</span>
-      <span class="sidebar-label">&#45236; &#54532;&#47196;&#54596;</span>
-    </button>
     <button class="sidebar-item active" onclick="showSidebarPage('generator')">
-      <span class="sidebar-icon">&#10022;</span>
+      <span class="sidebar-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+        </svg>
+      </span>
       <span class="sidebar-label">&#51060;&#47492; &#47564;&#46308;&#44592;</span>
     </button>
-  </nav>
+  
+  <button class="sidebar-item" onclick="showSidebarPage('saved')">
+    <span class="sidebar-icon">??</span><span class="sidebar-label">&#51200;&#51109;&#54620; &#51060;&#47492;</span>
+  </button>
+  <button class="sidebar-item" onclick="showSidebarPage('settings')">
+    <span class="sidebar-icon">?</span><span class="sidebar-label">&#49444;&#51221;</span>
+  </button>
+  <button class="sidebar-item" onclick="showSidebarPage('help')">
+    <span class="sidebar-icon">?</span><span class="sidebar-label">&#46020;&#50880;&#47568;</span>
+  </button>
+</nav>
 </aside>
 
 <main class="main-content">
@@ -1512,11 +1526,6 @@ body.sidebar-collapsed .sidebar-profile {
     <p>&#48372;&#50976; &#51060;&#50857;&#44428;: <strong id="profileCredits">0</strong></p>
   </div>
   <div class="panel" style="margin-bottom:22px;">
-    <div class="origin-status">SAVED NAMES</div>
-    <h2>&#51200;&#51109;&#54620; &#51060;&#47492;</h2>
-    <div id="profileSavedNames"></div>
-  </div>
-  <div class="panel" style="margin-bottom:22px;">
     <div class="origin-status">GENERATION HISTORY</div>
     <h2>&#51060;&#47492; &#49373;&#49457; &#44592;&#47197;</h2>
     <div id="profileGenerationHistory"></div>
@@ -1531,6 +1540,44 @@ body.sidebar-collapsed .sidebar-profile {
 </section>
 </div>
 
+
+<div id="page-saved" class="app-page" style="display:none;"><section class="wrap">
+  <div class="section-head"><div><div class="eyebrow">SAVED NAMES</div><h2>&#51200;&#51109;&#54620; &#51060;&#47492;</h2></div></div>
+  <div class="panel"><div id="savedNamesList"></div></div>
+</section></div>
+<div id="page-settings" class="app-page" style="display:none;"><section class="wrap">
+  <div class="section-head"><div><div class="eyebrow">SETTINGS</div><h2>&#49444;&#51221;</h2></div></div>
+  <div class="panel" style="max-width:620px;">
+    <div class="field"><label for="ntSettingCategory">&#44592;&#48376; &#51060;&#47492; &#50976;&#54805;</label>
+      <select id="ntSettingCategory">
+        <option value="english">&#50689;&#50612; &#51060;&#47492;</option><option value="game">&#44172;&#51076; &#45769;&#45348;&#51076;</option>
+        <option value="brand">&#49324;&#50629; &#48652;&#47004;&#46300;</option><option value="multi">&#45796;&#44397;&#50612; &#51060;&#47492;</option>
+      </select>
+    </div>
+    <div class="field"><label for="ntSettingVibe">&#44592;&#48376; &#45712;&#45196;</label>
+      <select id="ntSettingVibe">
+        <option value="elegant">&#49464;&#47144;&#46108; &#50864;&#50500;&#54620;</option><option value="cute">&#44480;&#50668;&#50868;</option>
+        <option value="classic">&#53364;&#47000;&#49885;</option><option value="cool">&#49884;&#53356;&#54620;</option><option value="nature">&#51088;&#50672;&#49828;&#47084;&#50868;</option>
+      </select>
+    </div>
+    <div class="field"><label for="ntSettingGender">&#44592;&#48376; &#49828;&#53440;&#51068;</label>
+      <select id="ntSettingGender"><option value="any">&#49457;&#48324; &#44396;&#48516; &#50630;&#51060;</option><option value="f">&#50668;&#49457;&#51201;</option><option value="m">&#45224;&#49457;&#51201;</option></select>
+    </div>
+    <button class="btn" onclick="saveNameTecSettings()">&#51200;&#51109;</button>
+    <p class="hint" id="ntSettingsMessage"></p>
+  </div>
+</section></div>
+<div id="page-help" class="app-page" style="display:none;"><section class="wrap">
+  <div class="section-head"><div><div class="eyebrow">HELP CENTER</div><h2>&#46020;&#50880;&#47568;</h2></div></div>
+  <div class="panel">
+    <h3>&#51088;&#51452; &#47931;&#45716; &#51656;&#47928;</h3>
+    <details class="nt-faq"><summary>&#51060;&#47492;&#51032; &#51032;&#48120;&#45716; &#477??; &#51221;&#54869;&#54620;&#44032;&#50836;?</summary><p>&#51060;&#47492;&#51032; &#51032;&#48120;&#50752; &#50612;&#50896;&#51008; &#50616;&#50612;&#50752; &#51648;&#50669;, &#54364;&#44592;&#50640; &#463??; &#45804;&#46972;&#51656; &#49688; &#51080;&#49845;&#45768;&#45796;. &#51068;&#48512; &#51221;&#48372;&#45716; &#44032;&#45733;&#54620; &#54644;&#49437;&#51060;&#47728; &#48324;&#46020; &#54869;&#51064;&#51060; &#54596;&#50836;&#54633;&#45768;&#45796;.</p></details>
+    <details class="nt-faq"><summary>&#45796;&#47480; &#50616;&#50612; &#51060;&#47492;&#46020; &#49324;&#50857;&#54624; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#453?. &#48156;&#51020;&#44284; &#47928;&#54868;&#51201; &#47589;&#46973;&#51012; &#54632;&#44760; &#49332;&#54196;&#48372;&#49464;&#50836;.</p></details>
+    <details class="nt-faq"><summary>&#52628;&#52380; &#44208;&#44284;&#45716; &#50612;&#46523;&#44172; &#54876;&#50857;&#54616;&#45208;&#50836;?</summary><p>&#49892;&#51228; &#49324;&#50857; &#51204;&#50640; &#48156;&#51020;, &#51032;&#48120;, &#49345;&#54364; &#48143; &#44228;&#51221; &#51473;&#48373; &#50668;&#48512;&#47484; &#54869;&#51064;&#54616;&#49464;&#50836;.</p></details>
+    <details class="nt-faq"><summary>&#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#52286;&#51012; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#453?. &#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#53456;&#49353;&#54624; &#49688; &#51080;&#49845;&#45768;&#45796;.</p></details>
+    <details class="nt-faq"><summary>&#48652;&#47004;&#46300; &#51060;&#47492;&#51004;&#47196; &#49324;&#50857;&#54644;&#460?; &#46104;&#45208;&#50836;?</summary><p>&#49324;&#50857; &#51204; &#49345;&#54364;&#44428;, &#46020;&#47700;&#51064;, &#50976;&#49324; &#49345;&#54840;&#47484; &#54869;&#51064;&#54616;&#49464;&#50836;.</p></details>
+  </div>
+</section></div>
 </main>
 
 
@@ -4427,39 +4474,63 @@ function toggleSidebar() {
 // 사이드바 메뉴 이동
 
 function showSidebarPage(page) {
-  const pageMap = {
-    home: "page-home",
-    generator: "page-generator",
-    credits: "page-credits",
-    profile: "page-profile"
-  };
-
+  const pageMap = {home:"page-home",generator:"page-generator",credits:"page-credits",profile:"page-profile",saved:"page-saved",settings:"page-settings",help:"page-help"};
   if (!pageMap[page]) return;
-
   if (page === "profile") {
     const user = JSON.parse(localStorage.getItem("nametec_user") || "null");
-    if (!user) {
-      openModal("auth");
-      return;
-    }
+    if (!user) { openModal("auth"); return; }
     renderProfilePage();
   }
-
+  if (page === "saved") renderSavedNamesPage();
+  if (page === "settings") loadNameTecSettings();
   document.querySelectorAll(".app-page").forEach(el => el.style.display = "none");
   const target = document.getElementById(pageMap[page]);
   if (target) target.style.display = "";
-
   document.querySelectorAll(".sidebar-item").forEach(el => el.classList.remove("active"));
-  const clicked = [...document.querySelectorAll(".sidebar-item")].find(el =>
-    (el.getAttribute("onclick") || "").includes("'" + page + "'")
-  );
+  const clicked = [...document.querySelectorAll(".sidebar-item")].find(el => (el.getAttribute("onclick") || "").includes("'" + page + "'"));
   clicked?.classList.add("active");
-
-  if (window.innerWidth <= 760) {
-    document.body.classList.remove("sidebar-mobile-open");
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (window.innerWidth <= 760) document.body.classList.remove("sidebar-mobile-open");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function renderSavedNamesPage() {
+  const box = document.getElementById("savedNamesList");
+  if (!box) return;
+  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
+  box.innerHTML = saved.length
+    ? saved.map((name,i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ddd;"><strong>${escapeHTML(String(name))}</strong><button class="btn" onclick="removeSavedName(${i})">&#49325;&#51228;</button></div>`).join("")
+    : '<p class="hint">&#50500;&#51649; &#51200;&#51109;&#54620; &#51060;&#47492;&#51060; &#50630;&#49845;&#45768;&#45796;.</p>';
+}
+
+function removeSavedName(index) {
+  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
+  saved.splice(index,1);
+  localStorage.setItem("nametec_saved",JSON.stringify(saved));
+  renderSavedNamesPage();
+}
+
+function loadNameTecSettings() {
+  const v = JSON.parse(localStorage.getItem("nametec_settings") || "{}");
+  document.getElementById("ntSettingCategory").value = v.category || "english";
+  document.getElementById("ntSettingVibe").value = v.vibe || "elegant";
+  document.getElementById("ntSettingGender").value = v.gender || "any";
+}
+
+function saveNameTecSettings() {
+  const v = {
+    category:document.getElementById("ntSettingCategory").value,
+    vibe:document.getElementById("ntSettingVibe").value,
+    gender:document.getElementById("ntSettingGender").value
+  };
+  localStorage.setItem("nametec_settings",JSON.stringify(v));
+  document.getElementById("ntSettingsMessage").textContent = "\uC124\uC815\uC774 \uC800\uC7A5\uB418\uC5C8\uC2B5\uB2C8\uB2E4.";
+  const c=document.getElementById("nameCategory"), x=document.getElementById("vibe"), g=document.getElementById("gender");
+  if(c)c.value=v.category;
+  if(x)x.value=v.vibe;
+  if(g)g.value=v.gender;
+  if(typeof changeNameCategory==="function")changeNameCategory();
+}
+
 
 function openProfile() {
   showSidebarPage("profile");
@@ -4468,33 +4539,19 @@ function openProfile() {
 function renderProfilePage() {
   const user = JSON.parse(localStorage.getItem("nametec_user") || "null");
   if (!user) return;
-
   document.getElementById("profileAccountName").textContent =
     user.name || user.username || user.email || "NAME-TEC";
   document.getElementById("profileAccountEmail").textContent = user.email || "";
   document.getElementById("profileCredits").textContent =
-    (Number(user.credits) || 0) + "?";
-
-  const saved = JSON.parse(localStorage.getItem("nametec_saved") || "[]");
-  document.getElementById("profileSavedNames").innerHTML = saved.length
-    ? saved.map((name, i) =>
-        `<div style="display:flex;justify-content:space-between;padding:10px 0;">
-          <strong>${escapeHTML(String(name))}</strong>
-          <button class="btn" onclick="removeSavedName(${i})">??</button>
-        </div>`
-      ).join("")
-    : '<p class="hint">??? ??? ????.</p>';
-
+    (Number(user.credits) || 0) + "";
   const history = JSON.parse(localStorage.getItem("nametec_generation_history") || "[]");
   document.getElementById("profileGenerationHistory").innerHTML = history.length
     ? history.map(item => {
         const names = (item.names || []).map(n => escapeHTML(String(n))).join(", ");
         const date = new Date(item.createdAt).toLocaleString("ko-KR");
-        return `<div style="padding:12px 0;border-bottom:1px solid #ddd;">
-          <strong>${names}</strong><p class="hint">${escapeHTML(String(item.category || ""))} ? ${date}</p>
-        </div>`;
+        return `<div style="padding:12px 0;border-bottom:1px solid #ddd;"><strong>${names}</strong><p class="hint">${escapeHTML(String(item.category || ""))} ? ${date}</p></div>`;
       }).join("")
-    : '<p class="hint">?? ?? ??? ????.</p>';
+    : '<p class="hint">&#49373;&#49457; &#44592;&#47197;&#51060; &#50630;&#49845;&#45768;&#45796;.</p>';
 }
 
 function removeSavedName(index) {
