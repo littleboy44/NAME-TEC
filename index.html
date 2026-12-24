@@ -14,6 +14,13 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.4/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.min.css">
 
+<script>
+try {
+  if (localStorage.getItem("nametec_theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+} catch (e) {}
+</script>
 <style>
 :root{
   --ink:#3b3028;
@@ -1074,6 +1081,132 @@ body.sidebar-collapsed .sidebar-profile {
   opacity: .75;
 }
 
+
+/* NAME-TEC theme selector */
+.nt-theme-panel{max-width:680px;padding:26px}
+.nt-theme-heading{margin:0 0 5px;font-size:19px}
+.nt-theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.nt-theme-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;padding:22px 14px;border:2px solid var(--line);border-radius:18px;background:var(--white);color:var(--ink);transition:border-color .2s,transform .2s,background .2s}
+.nt-theme-card:hover{transform:translateY(-2px);border-color:var(--green)}
+.nt-theme-card.selected{border-color:var(--green);box-shadow:0 0 0 3px rgba(232,117,42,.12)}
+.nt-theme-icon{font-size:38px;line-height:1}
+.nt-sun-icon{color:#D99A42}
+.nt-moon-icon{color:#D6B98C}
+.nt-theme-description{font-size:12px;color:var(--muted)}
+.nt-theme-check{display:none;position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--green);color:white;font-size:13px;line-height:22px;text-align:center}
+.nt-theme-card.selected .nt-theme-check{display:block}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#F1EDE5;
+  --muted:#B7B0A6;
+  --line:#45434A;
+  --paper:#202127;
+  --green:#E89A5B;
+  --lime:#D6B98C;
+  --white:#30313A;
+  --sky:#59666A;
+  --panel:#292A32;
+  --shadow:0 12px 30px rgba(0,0,0,.28);
+}
+:root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .modal-content,
+:root[data-theme="dark"] .modal-box,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .name-card,
+:root[data-theme="dark"] .result-card{background:var(--panel);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background:#30313A;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#96919A}
+:root[data-theme="dark"] .nav{border-color:var(--line)}
+:root[data-theme="dark"] .navlinks{color:var(--muted)}
+:root[data-theme="dark"] .hint,
+:root[data-theme="dark"] .muted{color:var(--muted)}
+:root[data-theme="dark"] .nt-theme-card{background:#30313A;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .nt-theme-card.selected{border-color:var(--green)}
+@media(max-width:600px){.nt-theme-options{grid-template-columns:1fr}.nt-theme-card{min-height:145px}}
+
+
+/* Dark theme: preserve the original 3D depth */
+:root[data-theme="dark"] .panel{
+  background:linear-gradient(145deg,#30313A,#292A32);
+  border-color:#45434A;
+  box-shadow:0 5px 0 #191A20,0 10px 24px rgba(0,0,0,.30);
+}
+:root[data-theme="dark"] .btn{
+  border-color:#B85F2C;
+  box-shadow:0 4px 0 #713719,0 6px 12px rgba(0,0,0,.25);
+}
+:root[data-theme="dark"] .btn:hover{
+  box-shadow:0 2px 0 #713719,0 4px 8px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"] .btn:active{
+  box-shadow:0 0 0 #713719;
+}
+:root[data-theme="dark"] .btn.light{
+  background:#39343A;
+  color:var(--ink);
+  border-color:#5A5050;
+}
+:root[data-theme="dark"] .btn.outline{
+  background:transparent;
+  color:#EBA16C;
+  border-color:#98613F;
+}
+:root[data-theme="dark"] .brand .brand-star{
+  box-shadow:0 4px 0 #8E421F,0 6px 12px rgba(0,0,0,.3);
+}
+:root[data-theme="dark"] .chip{
+  background:#30313A;
+  color:var(--ink);
+  border-color:#4B4850;
+  box-shadow:0 3px 0 #1B1C22;
+}
+:root[data-theme="dark"] .chip.active,
+:root[data-theme="dark"] .chip.selected{
+  background:#49352C;
+  color:#F5D2B4;
+  border-color:#D98248;
+  box-shadow:0 3px 0 #291E1B;
+}
+:root[data-theme="dark"] .results{
+  background:linear-gradient(145deg,#292A32,#24252C);
+  border-color:#45434A;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.2);
+}
+:root[data-theme="dark"] .name-result,
+:root[data-theme="dark"] .price-card{
+  background:#30313A;
+  color:var(--ink);
+  border-color:#45434A;
+  box-shadow:0 3px 0 #1B1C22;
+}
+:root[data-theme="dark"] .price-card.featured{
+  background:#353039;
+  border-color:#D98248;
+}
+:root[data-theme="dark"] .save{
+  background:#383840;
+  color:var(--ink);
+  border-color:#55515A;
+}
+:root[data-theme="dark"] .modal{
+  background:#292A32;
+  color:var(--ink);
+}
+:root[data-theme="dark"] .close{
+  background:#40363A;
+  color:var(--ink);
+}
+:root[data-theme="dark"] .nt-theme-panel{
+  box-shadow:0 5px 0 #191A20,0 10px 24px rgba(0,0,0,.30);
+}
+
 </style>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 
@@ -1551,51 +1684,42 @@ body.sidebar-collapsed .sidebar-profile {
   <div class="panel"><div id="savedNamesList"></div></div>
 </section></div>
 <div id="page-settings" class="app-page" style="display:none;"><section class="wrap">
-  <div class="section-head"><div><div class="eyebrow">SETTINGS</div><h2>&#49444;&#51221;</h2></div></div>
-  <div class="panel" style="max-width:620px;">
-    <div class="field"><label for="ntSettingCategory">&#44592;&#48376; &#51060;&#47492; &#50976;&#54805;</label>
-      <select id="ntSettingCategory">
-        <option value="english">&#50689;&#50612; &#51060;&#47492;</option><option value="game">&#44172;&#51076; &#45769;&#45348;&#51076;</option>
-        <option value="brand">&#49324;&#50629; &#48652;&#47004;&#46300;</option><option value="multi">&#45796;&#44397;&#50612; &#51060;&#47492;</option>
-      </select>
-    </div>
-    <div class="field"><label for="ntSettingVibe">&#44592;&#48376; &#45712;&#45196;</label>
-      <select id="ntSettingVibe">
-        <option value="elegant">&#49464;&#47144;&#46108; &#50864;&#50500;&#54620;</option><option value="cute">&#44480;&#50668;&#50868;</option>
-        <option value="classic">&#53364;&#47000;&#49885;</option><option value="cool">&#49884;&#53356;&#54620;</option><option value="nature">&#51088;&#50672;&#49828;&#47084;&#50868;</option>
-      </select>
-    </div>
-    <div class="field"><label for="ntSettingGender">&#44592;&#48376; &#49828;&#53440;&#51068;</label>
-      <select id="ntSettingGender"><option value="any">&#49457;&#48324; &#44396;&#48516; &#50630;&#51060;</option><option value="f">&#50668;&#49457;&#51201;</option><option value="m">&#45224;&#49457;&#51201;</option></select>
-    </div>
-    <button class="btn" onclick="saveNameTecSettings()">&#51200;&#51109;</button>
-    <p class="hint" id="ntSettingsMessage"></p>
+  <div class="section-head">
+    <div><div class="eyebrow">SETTINGS</div><h2>&#49444;&#51221;</h2></div>
   </div>
-</section></div>
-<div id="page-help" class="app-page" style="display:none;"><section class="wrap">
+  <div class="panel nt-theme-panel">
+    <h3 class="nt-theme-heading">&#54868;&#47732; &#53580;&#47560;</h3>
+    <p class="hint">&#50896;&#54616;&#45716; &#54868;&#47732; &#48516;&#50948;&#44592;&#47484; &#49440;&#53469;&#54616;&#49464;&#50836;.</p>
+    <div class="nt-theme-options">
+      <button type="button" class="nt-theme-card" id="ntThemeLight" onclick="setNameTecTheme('light')" aria-pressed="false">
+        <span class="nt-theme-icon nt-sun-icon">&#9728;</span>
+        <strong>Light Mode</strong>
+        <span class="nt-theme-description">&#48157;&#44256; &#46384;&#46907;&#54620; &#54644; &#48516;&#50948;&#44592;</span>
+        <span class="nt-theme-check" aria-hidden="true">&#10003;</span>
+      </button>
+      <button type="button" class="nt-theme-card" id="ntThemeDark" onclick="setNameTecTheme('dark')" aria-pressed="false">
+        <span class="nt-theme-icon nt-moon-icon">&#9789;</span>
+        <strong>Dark Mode</strong>
+        <span class="nt-theme-description">&#52264;&#48516;&#54616;&#44256; &#51008;&#51008;&#54620; &#45804; &#48516;&#50948;&#44592;</span>
+        <span class="nt-theme-check" aria-hidden="true">&#10003;</span>
+      </button>
+    </div>
+  </div>
+</section></div><div id="page-help" class="app-page" style="display:none;"><section class="wrap">
   <div class="section-head"><div><div class="eyebrow">HELP CENTER</div><h2>&#46020;&#50880;&#47568;</h2></div></div>
   <div class="panel">
     <h3>&#51088;&#51452; &#47931;&#45716; &#51656;&#47928;</h3>
-    <details class="nt-faq"><summary>&#51060;&#47492;&#51032; &#51032;&#48120;&#45716; &#477??; &#51221;&#54869;&#54620;&#44032;&#50836;?</summary><p>&#51060;&#47492;&#51032; &#51032;&#48120;&#50752; &#50612;&#50896;&#51008; &#50616;&#50612;&#50752; &#51648;&#50669;, &#54364;&#44592;&#50640; &#463??; &#45804;&#46972;&#51656; &#49688; &#51080;&#49845;&#45768;&#45796;. &#51068;&#48512; &#51221;&#48372;&#45716; &#44032;&#45733;&#54620; &#54644;&#49437;&#51060;&#47728; &#48324;&#46020; &#54869;&#51064;&#51060; &#54596;&#50836;&#54633;&#45768;&#45796;.</p></details>
-    <details class="nt-faq"><summary>&#45796;&#47480; &#50616;&#50612; &#51060;&#47492;&#46020; &#49324;&#50857;&#54624; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#453?. &#48156;&#51020;&#44284; &#47928;&#54868;&#51201; &#47589;&#46973;&#51012; &#54632;&#44760; &#49332;&#54196;&#48372;&#49464;&#50836;.</p></details>
+    <details class="nt-faq"><summary>&#51060;&#47492;&#51032; &#51032;&#48120;&#45716; &#47784;&#46160; &#51221;&#54869;&#54620;&#44032;&#50836;?</summary><p>&#51060;&#47492;&#51032; &#51032;&#48120;&#50752; &#50612;&#50896;&#51008; &#50616;&#50612;&#50752; &#51648;&#50669;, &#54364;&#44592;&#50640; &#46384;&#46972; &#45804;&#46972;&#51656; &#49688; &#51080;&#49845;&#45768;&#45796;. &#51068;&#48512; &#51221;&#48372;&#45716; &#44032;&#45733;&#54620; &#54644;&#49437;&#51060;&#47728; &#48324;&#46020; &#54869;&#51064;&#51060; &#54596;&#50836;&#54633;&#45768;&#45796;.</p></details>
+    <details class="nt-faq"><summary>&#45796;&#47480; &#50616;&#50612; &#51060;&#47492;&#46020; &#49324;&#50857;&#54624; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#45348;. &#48156;&#51020;&#44284; &#47928;&#54868;&#51201; &#47589;&#46973;&#51012; &#54632;&#44760; &#49332;&#54196;&#48372;&#49464;&#50836;.</p></details>
     <details class="nt-faq"><summary>&#52628;&#52380; &#44208;&#44284;&#45716; &#50612;&#46523;&#44172; &#54876;&#50857;&#54616;&#45208;&#50836;?</summary><p>&#49892;&#51228; &#49324;&#50857; &#51204;&#50640; &#48156;&#51020;, &#51032;&#48120;, &#49345;&#54364; &#48143; &#44228;&#51221; &#51473;&#48373; &#50668;&#48512;&#47484; &#54869;&#51064;&#54616;&#49464;&#50836;.</p></details>
-    <details class="nt-faq"><summary>&#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#52286;&#51012; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#453?. &#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#53456;&#49353;&#54624; &#49688; &#51080;&#49845;&#45768;&#45796;.</p></details>
-    <details class="nt-faq"><summary>&#48652;&#47004;&#46300; &#51060;&#47492;&#51004;&#47196; &#49324;&#50857;&#54644;&#460?; &#46104;&#45208;&#50836;?</summary><p>&#49324;&#50857; &#51204; &#49345;&#54364;&#44428;, &#46020;&#47700;&#51064;, &#50976;&#49324; &#49345;&#54840;&#47484; &#54869;&#51064;&#54616;&#49464;&#50836;.</p></details>
+    <details class="nt-faq"><summary>&#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#52286;&#51012; &#49688; &#51080;&#45208;&#50836;?</summary><p>&#45348;. &#54620;&#44397;&#50612; &#51060;&#47492;&#46020; &#53456;&#49353;&#54624; &#49688; &#51080;&#49845;&#45768;&#45796;.</p></details>
+    <details class="nt-faq"><summary>&#48652;&#47004;&#46300; &#51060;&#47492;&#51004;&#47196; &#49324;&#50857;&#54644;&#46020; &#46104;&#45208;&#50836;?</summary><p>&#49324;&#50857; &#51204; &#49345;&#54364;&#44428;, &#46020;&#47700;&#51064;, &#50976;&#49324; &#49345;&#54840;&#47484; &#54869;&#51064;&#54616;&#49464;&#50836;.</p></details>
   </div>
 </section></div>
 </main>
 
 
-<section class="nt-editorial" aria-labelledby="nt-editorial-title"><div class="nt-editorial-section">
-    <h2>자주 묻는 질문</h2>
-    <details class="nt-faq"><summary>이름의 의미는 모두 정확한가요?</summary><p>이름의 의미와 어원은 언어와 지역, 표기에 따라 달라질 수 있습니다. 일부 정보는 가능한 해석이며 별도 확인이 필요합니다.</p></details>
-    <details class="nt-faq"><summary>다른 언어의 이름도 사용할 수 있나요?</summary><p>네. 다만 해당 언어권에서의 발음과 문화적 맥락을 함께 살펴보는 것을 권장합니다.</p></details>
-    <details class="nt-faq"><summary>추천 결과는 어떻게 활용하면 되나요?</summary><p>추천된 이름을 후보로 참고하고, 실제 사용 전에 발음과 의미, 상표·계정 중복 여부 등을 확인해 주세요.</p></details>
-    <details class="nt-faq"><summary>한국어 이름도 탐색할 수 있나요?</summary><p>네. 한국어 이름을 검색할 수 있으며, 한자 이름의 의미는 실제로 선택한 한자에 따라 달라집니다.</p></details>
-    <details class="nt-faq"><summary>브랜드 이름으로 바로 사용해도 되나요?</summary><p>추천 결과는 아이디어 참고용입니다. 실제 사업에 사용하기 전 상표권과 도메인, 유사 상호를 확인해야 합니다.</p></details>
-  </div>
-  
-</section>
+
 
 <footer class="wrap footer">
   <span>© 2026 NAME-TEC. All rights reserved.</span>
@@ -4514,26 +4638,35 @@ function removeSavedName(index) {
   renderSavedNamesPage();
 }
 
-function loadNameTecSettings() {
-  const v = JSON.parse(localStorage.getItem("nametec_settings") || "{}");
-  document.getElementById("ntSettingCategory").value = v.category || "english";
-  document.getElementById("ntSettingVibe").value = v.vibe || "elegant";
-  document.getElementById("ntSettingGender").value = v.gender || "any";
+function setNameTecTheme(theme) {
+  const selected = theme === "dark" ? "dark" : "light";
+  if (selected === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  localStorage.setItem("nametec_theme", selected);
+  updateNameTecThemeCards(selected);
 }
 
-function saveNameTecSettings() {
-  const v = {
-    category:document.getElementById("ntSettingCategory").value,
-    vibe:document.getElementById("ntSettingVibe").value,
-    gender:document.getElementById("ntSettingGender").value
-  };
-  localStorage.setItem("nametec_settings",JSON.stringify(v));
-  document.getElementById("ntSettingsMessage").textContent = "\uC124\uC815\uC774 \uC800\uC7A5\uB418\uC5C8\uC2B5\uB2C8\uB2E4.";
-  const c=document.getElementById("nameCategory"), x=document.getElementById("vibe"), g=document.getElementById("gender");
-  if(c)c.value=v.category;
-  if(x)x.value=v.vibe;
-  if(g)g.value=v.gender;
-  if(typeof changeNameCategory==="function")changeNameCategory();
+function updateNameTecThemeCards(theme) {
+  const light = document.getElementById("ntThemeLight");
+  const dark = document.getElementById("ntThemeDark");
+  if (!light || !dark) return;
+  light.classList.toggle("selected", theme === "light");
+  dark.classList.toggle("selected", theme === "dark");
+  light.setAttribute("aria-pressed", String(theme === "light"));
+  dark.setAttribute("aria-pressed", String(theme === "dark"));
+}
+
+function loadNameTecSettings() {
+  const theme = localStorage.getItem("nametec_theme") === "dark" ? "dark" : "light";
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  updateNameTecThemeCards(theme);
 }
 
 
