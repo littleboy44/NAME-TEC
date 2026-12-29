@@ -95,6 +95,25 @@ export async function initializeDatabase() {
     CREATE UNIQUE INDEX IF NOT EXISTS idx_payment_orders_payment_key
     ON payment_orders(payment_key);
 
+    CREATE TABLE IF NOT EXISTS siteguard_reports (
+      report_id TEXT PRIMARY KEY,
+      siteguard_user_id TEXT,
+      email TEXT,
+      target TEXT NOT NULL,
+      scan_type TEXT,
+      finding_count INTEGER DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'received',
+      report JSONB NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_siteguard_reports_created
+    ON siteguard_reports(created_at DESC);
+
+    CREATE INDEX IF NOT EXISTS idx_siteguard_reports_status
+    ON siteguard_reports(status);
+
     CREATE INDEX IF NOT EXISTS idx_users_site ON users(site_id);
     CREATE INDEX IF NOT EXISTS idx_payments_site ON payments(site_id);
     CREATE INDEX IF NOT EXISTS idx_credit_logs_site ON credit_logs(site_id);

@@ -759,6 +759,130 @@ app.get("/api/admin/dashboard", verifyAdmin, async (req, res) => {
   }
 });
 
+
+// SITEGUARD 보고서 내부 수신: 공유 비밀키 인증
+app.post("/api/internal/siteguard/reports", async (req, res) => {
+  try {
+    const expected = process.env.FUSEBOX_SHARED_SECRET || "";
+    const supplied = req.headers["x-fusebox-secret"] || "";
+
+    if (!expected || supplied !== expected) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
+
+    const report = req.body || {};
+    const reportId = String(report.report_id || "");
+
+    if (!/^[a-f0-9]{32}$/.test(reportId) ||
+        !report.target ||
+        report.status !== "completed") {
+      return res.status(400).json({ message: "잘못된 SITEGUARD 보고서입니다." });
+    }
+
+    await db.query(`
+      INSERT INTO siteguard_reports
+        (report_id, siteguard_user_id, email, target, scan_type,
+         finding_count, report, created_at, updated_at)
+      VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,
+              COALESCE($8::timestamptz, CURRENT_TIMESTAMP),
+              CURRENT_TIMESTAMP)
+      ON CONFLICT (report_id) DO UPDATE SET
+        siteguard_user_id = EXCLUDED.siteguard_user_id,
+        email = EXCLUDED.email,
+        target = EXCLUDED.target,
+        scan_type = EXCLUDED.scan_type,
+        finding_count = EXCLUDED.finding_count,
+        report = EXCLUDED.report,
+        updated_at = CURRENT_TIMESTAMP
+    `, [
+      reportId,
+      String(report.user_id || ""),
+      String(report.email || ""),
+      String(report.target),
+      String(report.scan_type || ""),
+      Number(report.finding_count || 0),
+      JSON.stringify(report),
+      report.created_at || null
+    ]);
+
+    return res.json({ status: "received", report_id: reportId });
+  } catch (error) {
+    console.error("SITEGUARD 보고서 수신 오류:", error);
+    return res.status(500).json({ message: "보고서 저장에 실패했습니다." });
+  }
+});
+
+// SITEGUARD 보고서 목록 및 검색
+app.get("/api/admin/siteguard/reports", verifyAdmin, async (req, res) => {
+  try {
+    const q = String(req.query.q || "").trim().slice(0, 200);
+    const result = await db.query(`
+      SELECT report_id, siteguard_user_id, email, target, scan_type,
+             finding_count, status, created_at, updated_at
+      FROM siteguard_reports
+      WHERE (
+        $1 = '' OR report_id ILIKE '%' || $1 || '%'
+        OR COALESCE(email, '') ILIKE '%' || $1 || '%'
+        OR target ILIKE '%' || $1 || '%'
+      )
+      ORDER BY created_at DESC
+      LIMIT 300
+    `, [q]);
+
+    return res.json({ total: result.rows.length, reports: result.rows });
+  } catch (error) {
+    console.error("SITEGUARD 보고서 목록 오류:", error);
+    return res.status(500).json({ message: "보고서 목록을 불러오지 못했습니다." });
+  }
+});
+
+// SITEGUARD 보고서 상세
+app.get("/api/admin/siteguard/reports/:id", verifyAdmin, async (req, res) => {
+  try {
+    const result = await db.query(
+      "SELECT * FROM siteguard_reports WHERE report_id = $1",
+      [req.params.id]
+    );
+
+    if (!result.rows.length) {
+      return res.status(404).json({ message: "보고서를 찾을 수 없습니다." });
+    }
+
+    return res.json(result.rows[0]);
+  } catch (error) {
+    console.error("SITEGUARD 보고서 상세 오류:", error);
+    return res.status(500).json({ message: "보고서를 불러오지 못했습니다." });
+  }
+});
+
+// SITEGUARD 보고서 상태 변경
+app.patch("/api/admin/siteguard/reports/:id/status", verifyAdmin, async (req, res) => {
+  try {
+    const allowed = ["received", "in_progress", "completed"];
+    const status = String(req.body?.status || "");
+
+    if (!allowed.includes(status)) {
+      return res.status(400).json({ message: "허용되지 않은 상태입니다." });
+    }
+
+    const result = await db.query(`
+      UPDATE siteguard_reports
+      SET status = $1, updated_at = CURRENT_TIMESTAMP
+      WHERE report_id = $2
+      RETURNING report_id, status, updated_at
+    `, [status, req.params.id]);
+
+    if (!result.rows.length) {
+      return res.status(404).json({ message: "보고서를 찾을 수 없습니다." });
+    }
+
+    return res.json(result.rows[0]);
+  } catch (error) {
+    console.error("SITEGUARD 보고서 상태 변경 오류:", error);
+    return res.status(500).json({ message: "상태 변경에 실패했습니다." });
+  }
+});
+
 // SITEGUARD 독립 회원 목록
 app.get("/api/admin/siteguard/members", verifyAdmin, async (req, res) => {
   try {
