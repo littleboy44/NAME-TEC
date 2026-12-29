@@ -1840,6 +1840,64 @@ body {
     document.getElementById("pageTitle").textContent = ADMIN_SITE_NAME;
     document.getElementById("mainTitle").textContent = ADMIN_SITE_NAME;
     let adminToken = null;
+function clearAdminSession() {
+  adminToken = null;
+  sessionStorage.removeItem("fusebox_admin_token");
+  sessionStorage.removeItem("fusebox_admin_expires");
+
+  const login = document.getElementById("login");
+  const dashboard = document.getElementById("dashboard");
+
+  if (dashboard) dashboard.style.display = "none";
+  if (login) login.style.display = "block";
+
+  const message = document.getElementById("message");
+  if (message) message.textContent = "로그인 시간이 만료되었습니다. 다시 로그인해 주세요.";
+}
+
+let adminExpiryTimer = null;
+
+function startAdminExpiryTimer() {
+  if (adminExpiryTimer) clearTimeout(adminExpiryTimer);
+
+  const expiresAt = Number(sessionStorage.getItem("fusebox_admin_expires"));
+  const remaining = expiresAt - Date.now();
+
+  if (!expiresAt || remaining <= 0) {
+    clearAdminSession();
+    return;
+  }
+
+  adminExpiryTimer = setTimeout(clearAdminSession, remaining);
+}
+
+async function restoreAdminSession() {
+  const savedToken = sessionStorage.getItem("fusebox_admin_token");
+  const expiresAt = Number(sessionStorage.getItem("fusebox_admin_expires"));
+
+  if (!savedToken || !expiresAt || expiresAt <= Date.now()) {
+    clearAdminSession();
+    return;
+  }
+
+  adminToken = savedToken;
+  startAdminExpiryTimer();
+
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  try {
+    await loadSites();
+    await loadOverviewStats();
+  } catch (error) {
+    console.error("관리자 세션 복원 오류:", error);
+  }
+}
+
+function logoutAdmin() {
+  clearAdminSession();
+}
+
 
 
 function escapeHTML(value) {
@@ -1882,6 +1940,9 @@ function escapeHTML(value) {
         }
 
         adminToken = data.token;
+        sessionStorage.setItem("fusebox_admin_token", data.token);
+        sessionStorage.setItem("fusebox_admin_expires", String(Date.now() + 30 * 60 * 1000));
+        startAdminExpiryTimer();
 
         document.getElementById("login").style.display = "none";
         document.getElementById("dashboard").style.display = "block";
@@ -2728,6 +2789,8 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error("Service Worker 등록 실패:", error));
   });
 }
+
+restoreAdminSession();
 </script>
 
 </body>

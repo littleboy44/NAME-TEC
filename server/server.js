@@ -711,7 +711,7 @@ app.post("/api/admin/login", async (req, res) => {
     const token = jwt.sign(
       { adminId: Number(admin.id), role: "admin" },
       JWT_SECRET,
-      { expiresIn: "1h" }
+      { expiresIn: "30m" }
     );
 
     res.json({
