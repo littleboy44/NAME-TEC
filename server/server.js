@@ -759,6 +759,35 @@ app.get("/api/admin/dashboard", verifyAdmin, async (req, res) => {
   }
 });
 
+// SITEGUARD 독립 회원 목록
+app.get("/api/admin/siteguard/members", verifyAdmin, async (req, res) => {
+  try {
+    const base = process.env.SITEGUARD_API_URL || "https://siteguard-aok1.onrender.com";
+    const secret = process.env.FUSEBOX_SHARED_SECRET || "";
+
+    if (!secret) {
+      return res.status(503).json({ message: "SITEGUARD 연동 비밀키가 설정되지 않았습니다." });
+    }
+
+    const response = await fetch(`${base.replace(/\/$/, "")}/api/internal/fusebox/members`, {
+      headers: { "x-fusebox-secret": secret },
+      signal: AbortSignal.timeout(15000)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: data.detail || data.message || "SITEGUARD 회원 조회 실패"
+      });
+    }
+
+    return res.json(data);
+  } catch (error) {
+    console.error("SITEGUARD 회원 조회 오류:", error);
+    return res.status(502).json({ message: "SITEGUARD 서버에 연결할 수 없습니다." });
+  }
+});
 // 사이트별 회원 조회
 app.get("/api/admin/members", verifyAdmin, async (req, res) => {
   try {
