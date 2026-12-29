@@ -1299,7 +1299,7 @@ body {
 </a>
 <a href="#" class="menu-item"
    onclick="showAdminPage('siteguardRequests', this); return false;">
-  &#9632; SITEGUARD ?? ??
+  &#9632; SITEGUARD &#49888;&#52397; &#44288;&#47532;
 </a>
 <p class="sidebar-label">MANAGEMENT</p>
 
@@ -1398,36 +1398,81 @@ body {
 </div>
 
 
-<div id="siteguardRequestsPage" style="display:none; padding:24px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+<div id="siteguardRequestsPage" class="admin-page" style="display:none;padding:24px;">
+  <style>
+    #siteguardRequestsPage .sg-request-toolbar {
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0;
+    }
+    #siteguardRequestsPage .sg-request-search {
+      width:min(420px,100%);min-width:220px;box-sizing:border-box;
+      padding:11px 13px;border:1px solid #3a414d;border-radius:8px;
+      background:#1b2028;color:#f5f1e8;
+    }
+    #siteguardRequestsPage .sg-request-button {
+      width:auto!important;min-width:0!important;padding:10px 16px;
+      border:0;border-radius:8px;cursor:pointer;white-space:nowrap;
+    }
+    #siteguardRequestsPage .sg-request-table-wrap {
+      width:100%;overflow-x:auto;border:1px solid #303640;border-radius:10px;
+    }
+    #siteguardRequestsPage table {width:100%;min-width:850px;border-collapse:collapse;}
+    #siteguardRequestsPage th,#siteguardRequestsPage td {
+      padding:13px 12px;text-align:left;border-bottom:1px solid #303640;
+      vertical-align:middle;
+    }
+    #siteguardRequestsPage th {color:#aeb6c2;font-size:12px;white-space:nowrap;}
+    #siteguardRequestsPage td {color:#e8eaf0;font-size:13px;}
+    #siteguardRequestsPage .sg-request-actions {
+      display:flex;align-items:center;gap:7px;white-space:nowrap;
+    }
+    #siteguardRequestsPage .sg-request-status {
+      max-width:115px;padding:8px;border:1px solid #3a414d;
+      border-radius:7px;background:#1b2028;color:#f5f1e8;
+    }
+    #siteguardRequestsPage .sg-request-detail {
+      margin-top:22px;padding:20px;border:1px solid #383d48;border-radius:12px;
+    }
+    #siteguardRequestsPage .sg-request-detail pre {
+      white-space:pre-wrap;overflow-wrap:anywhere;max-height:600px;overflow:auto;
+    }
+  </style>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
     <div>
-      <h2 style="margin:0 0 8px;">SITEGUARD ?? ??</h2>
-      <p style="margin:0;color:#999;">???? ?? ?? ?? ? ?? ?? ??</p>
+      <h2 style="margin:0 0 8px;">SITEGUARD &#49888;&#52397; &#44288;&#47532;</h2>
+      <p style="margin:0;color:#999;">&#54532;&#47532;&#48120;&#50628; &#51652;&#45800; &#49888;&#52397; &#51217;&#49688; &#48143; &#51652;&#54665; &#49345;&#53468; &#44288;&#47532;</p>
     </div>
-    <div>?? ?? <strong id="siteguardRequestCount">0?</strong></div>
+    <div style="font-size:14px;color:#b7f34a;">
+      &#51217;&#49688; &#49888;&#52397; <strong id="siteguardRequestCount">0&#44148;</strong>
+    </div>
   </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-    <input id="siteguardRequestSearch" type="search"
-      placeholder="?? ID, ??? ?? ?? URL ??"
-      onkeydown="if(event.key==='Enter') loadSiteguardRequests()"
-      style="width:100%;max-width:420px;padding:12px;border-radius:8px;">
-    <button type="button" onclick="loadSiteguardRequests()">?? / ????</button>
+
+  <div class="sg-request-toolbar">
+    <input id="siteguardRequestSearch" class="sg-request-search" type="search"
+      placeholder="&#49888;&#52397; ID, &#51060;&#47700;&#51068; &#46608;&#45716; &#45824;&#49345; URL &#44160;&#49353;"
+      onkeydown="if(event.key==='Enter') loadSiteguardRequests()">
+    <button type="button" class="sg-request-button"
+      onclick="loadSiteguardRequests()">&#44160;&#49353; / &#49352;&#47196;&#44256;&#52840;</button>
   </div>
-  <div style="overflow-x:auto;">
+
+  <div class="sg-request-table-wrap">
     <table class="admin-table">
       <thead><tr>
-        <th>???</th><th>?? ??</th><th>???</th><th>?? ??</th><th>??</th>
+        <th>&#49888;&#52397;&#51068;</th>
+        <th>&#51652;&#45800; &#45824;&#49345;</th>
+        <th>&#51060;&#47700;&#51068;</th>
+        <th>&#51652;&#54665; &#49345;&#53468;</th>
+        <th>&#49345;&#49464;</th>
       </tr></thead>
       <tbody id="siteguardRequestTable">
-        <tr><td colspan="5">?? ??? ????? ??? ?????.</td></tr>
+        <tr><td colspan="5">&#49888;&#52397; &#47785;&#47197;&#51012; &#48520;&#47084;&#50724;&#47140;&#47732; &#47700;&#45684;&#47484; &#49440;&#53469;&#54616;&#49464;&#50836;.</td></tr>
       </tbody>
     </table>
   </div>
-  <section id="siteguardRequestDetail"
-    style="display:none;margin-top:22px;padding:20px;border:1px solid #383d48;border-radius:12px;">
-    <h3 style="margin-top:0;">???? ?? ?? ??</h3>
-    <pre id="siteguardRequestDetailContent"
-      style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:600px;overflow:auto;"></pre>
+
+  <section id="siteguardRequestDetail" class="sg-request-detail" style="display:none;">
+    <h3 style="margin-top:0;">&#54532;&#47532;&#48120;&#50628; &#51652;&#45800; &#49888;&#52397; &#49345;&#49464;</h3>
+    <pre id="siteguardRequestDetailContent"></pre>
   </section>
 </div>
 
