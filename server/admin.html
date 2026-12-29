@@ -2344,6 +2344,21 @@ async function loadSiteguardMembers() {
   }
 }
 
+function formatSiteguardDate(value) {
+  if (value === null || value === undefined || value === "") return "-";
+
+  let date;
+
+  if (typeof value === "number" || /^\d+$/.test(String(value))) {
+    let timestamp = Number(value);
+    if (timestamp < 1000000000000) timestamp *= 1000;
+    date = new Date(timestamp);
+  } else {
+    date = new Date(value);
+  }
+
+  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleString("ko-KR");
+}
 function renderSiteguardMembers() {
   const body = document.getElementById("siteguardMemberTable");
   if (!body) return;
@@ -2361,7 +2376,7 @@ function renderSiteguardMembers() {
     ? rows.map(member => `<tr>
         <td>${escapeHTML(member.id ?? "")}</td>
         <td>${escapeHTML(member.email ?? "")}</td>
-        <td>${escapeHTML(member.created_at ? new Date(member.created_at).toLocaleString("ko-KR") : "-")}</td>
+        <td>${escapeHTML(formatSiteguardDate(member.created_at))}</td>
       </tr>`).join("")
     : '<tr><td colspan="3">조회된 회원이 없습니다.</td></tr>';
 }
