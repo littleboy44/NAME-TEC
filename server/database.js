@@ -30,6 +30,9 @@ export async function initializeDatabase() {
     INSERT INTO sites (name, slug)
     VALUES ('NAME-TEC', 'name-tec')
     ON CONFLICT (slug) DO NOTHING;
+    INSERT INTO sites (name, slug)
+    VALUES ('SITEGUARD', 'siteguard')
+    ON CONFLICT (slug) DO NOTHING;
 
     CREATE TABLE IF NOT EXISTS users (
       id BIGSERIAL PRIMARY KEY,
