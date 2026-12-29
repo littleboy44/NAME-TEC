@@ -813,6 +813,43 @@ app.post("/api/internal/siteguard/requests", async (req, res) => {
   }
 });
 
+// SITEGUARD ?? ?? ?? ?? ??: ?? ??? ??
+app.post("/api/internal/siteguard/request-statuses", async (req, res) => {
+  try {
+    const expected = process.env.FUSEBOX_SHARED_SECRET || "";
+    const supplied = req.headers["x-fusebox-secret"] || "";
+
+    if (!expected || supplied !== expected) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
+
+    const userId = String(req.body?.user_id || "");
+    const requestIds = req.body?.request_ids;
+
+    if (!userId || userId.length > 200 ||
+        !Array.isArray(requestIds) || requestIds.length > 100 ||
+        requestIds.some(id => !/^[a-f0-9]{32}$/.test(String(id)))) {
+      return res.status(400).json({ message: "Invalid request." });
+    }
+
+    if (requestIds.length === 0) {
+      return res.json({ requests: [] });
+    }
+
+    const result = await db.query(`
+      SELECT request_id, status, updated_at
+      FROM siteguard_requests
+      WHERE siteguard_user_id = $1
+        AND request_id = ANY($2::text[])
+    `, [userId, requestIds]);
+
+    return res.json({ requests: result.rows });
+  } catch (error) {
+    console.error("SITEGUARD customer status lookup error:", error);
+    return res.status(500).json({ message: "Could not load statuses." });
+  }
+});
+
 app.get("/api/admin/siteguard/requests", verifyAdmin, async (req, res) => {
   try {
     const q = String(req.query.q || "").trim().slice(0, 200);
