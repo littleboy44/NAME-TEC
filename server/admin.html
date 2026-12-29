@@ -1297,6 +1297,10 @@ body {
    onclick="showAdminPage('siteguardReports', this); return false;">
   ▤ SITEGUARD 검사 관리
 </a>
+<a href="#" class="menu-item"
+   onclick="showAdminPage('siteguardRequests', this); return false;">
+  &#9632; SITEGUARD ?? ??
+</a>
 <p class="sidebar-label">MANAGEMENT</p>
 
 <a href="#" class="menu-item"
@@ -1389,6 +1393,40 @@ body {
     style="display:none;margin-top:22px;padding:20px;border:1px solid #383d48;border-radius:12px;">
     <h3 style="margin-top:0;">검사 보고서 상세</h3>
     <pre id="siteguardReportDetailContent"
+      style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:600px;overflow:auto;"></pre>
+  </section>
+</div>
+
+
+<div id="siteguardRequestsPage" style="display:none; padding:24px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+    <div>
+      <h2 style="margin:0 0 8px;">SITEGUARD ?? ??</h2>
+      <p style="margin:0;color:#999;">???? ?? ?? ?? ? ?? ?? ??</p>
+    </div>
+    <div>?? ?? <strong id="siteguardRequestCount">0?</strong></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+    <input id="siteguardRequestSearch" type="search"
+      placeholder="?? ID, ??? ?? ?? URL ??"
+      onkeydown="if(event.key==='Enter') loadSiteguardRequests()"
+      style="width:100%;max-width:420px;padding:12px;border-radius:8px;">
+    <button type="button" onclick="loadSiteguardRequests()">?? / ????</button>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="admin-table">
+      <thead><tr>
+        <th>???</th><th>?? ??</th><th>???</th><th>?? ??</th><th>??</th>
+      </tr></thead>
+      <tbody id="siteguardRequestTable">
+        <tr><td colspan="5">?? ??? ????? ??? ?????.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <section id="siteguardRequestDetail"
+    style="display:none;margin-top:22px;padding:20px;border:1px solid #383d48;border-radius:12px;">
+    <h3 style="margin-top:0;">???? ?? ?? ??</h3>
+    <pre id="siteguardRequestDetailContent"
       style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:600px;overflow:auto;"></pre>
   </section>
 </div>
@@ -2599,6 +2637,108 @@ async function viewSiteguardReport(reportId) {
   }
 }
 
+
+let siteguardRequestsCache = [];
+
+async function loadSiteguardRequests() {
+  const body = document.getElementById("siteguardRequestTable");
+  if (!body) return;
+  body.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+
+  try {
+    const q = document.getElementById("siteguardRequestSearch")?.value || "";
+    const response = await fetch(
+      "https://name-tec-server.onrender.com/api/admin/siteguard/requests?q=" + encodeURIComponent(q),
+      { headers: { Authorization: "Bearer " + adminToken } }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Request list failed");
+
+    siteguardRequestsCache = Array.isArray(data.requests) ? data.requests : [];
+    document.getElementById("siteguardRequestCount").textContent =
+      Number(data.total || 0).toLocaleString("ko-KR") + "?";
+    renderSiteguardRequests();
+  } catch (error) {
+    body.innerHTML = `<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+function renderSiteguardRequests() {
+  const body = document.getElementById("siteguardRequestTable");
+  if (!body) return;
+  const labels = {
+    received: "\uC811\uC218",
+    in_progress: "\uC9C4\uD589",
+    completed: "\uC644\uB8CC"
+  };
+
+  body.innerHTML = siteguardRequestsCache.length
+    ? siteguardRequestsCache.map(item => {
+        const id = String(item.request_id || "");
+        const status = labels[item.status] ? item.status : "received";
+        return `<tr>
+          <td>${escapeHTML(formatSiteguardDate(item.created_at))}</td>
+          <td>${escapeHTML(item.target || "")}</td>
+          <td>${escapeHTML(item.email || "-")}</td>
+          <td>
+            <select id="sgRequestStatus_${id}" style="padding:7px;border-radius:6px;">
+              <option value="received" ${status === "received" ? "selected" : ""}>${labels.received}</option>
+              <option value="in_progress" ${status === "in_progress" ? "selected" : ""}>${labels.in_progress}</option>
+              <option value="completed" ${status === "completed" ? "selected" : ""}>${labels.completed}</option>
+            </select>
+            <button type="button" onclick="updateSiteguardRequestStatus('${id}')">\uBCC0\uACBD</button>
+          </td>
+          <td><button type="button" onclick="viewSiteguardRequest('${id}')">\uC0C1\uC138 \uBCF4\uAE30</button></td>
+        </tr>`;
+      }).join("")
+    : '<tr><td colspan="5">\uC811\uC218\uB41C \uC2E0\uCCAD\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.</td></tr>';
+}
+
+async function updateSiteguardRequestStatus(requestId) {
+  const select = document.getElementById("sgRequestStatus_" + requestId);
+  if (!select) return;
+  try {
+    const response = await fetch(
+      "https://name-tec-server.onrender.com/api/admin/siteguard/requests/" +
+      encodeURIComponent(requestId) + "/status",
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: "Bearer " + adminToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ status: select.value })
+      }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Status update failed");
+    alert("\uC2E0\uCCAD \uC0C1\uD0DC\uAC00 \uBCC0\uACBD\uB418\uC5C8\uC2B5\uB2C8\uB2E4.");
+    await loadSiteguardRequests();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function viewSiteguardRequest(requestId) {
+  const detail = document.getElementById("siteguardRequestDetail");
+  const content = document.getElementById("siteguardRequestDetailContent");
+  detail.style.display = "block";
+  content.textContent = "Loading...";
+  try {
+    const response = await fetch(
+      "https://name-tec-server.onrender.com/api/admin/siteguard/requests/" +
+      encodeURIComponent(requestId),
+      { headers: { Authorization: "Bearer " + adminToken } }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Detail lookup failed");
+    content.textContent = JSON.stringify(data.request || data, null, 2);
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    content.textContent = error.message;
+  }
+}
+
 function showAdminPage(page, clickedMenu) {
   document.querySelectorAll(".menu-item").forEach(item => item.classList.remove("active"));
   if (clickedMenu) clickedMenu.classList.add("active");
@@ -2614,7 +2754,8 @@ function showAdminPage(page, clickedMenu) {
     allManagementPage: page === "allManagement",
     sitesPage: page === "sites",
     siteguardMembersPage: page === "siteguardMembers",
-    siteguardReportsPage: page === "siteguardReports"
+    siteguardReportsPage: page === "siteguardReports",
+    siteguardRequestsPage: page === "siteguardRequests"
   };
 
   Object.entries(pages).forEach(([id, visible]) => {
@@ -2622,6 +2763,7 @@ function showAdminPage(page, clickedMenu) {
   });
   if (page === "siteguardMembers") loadSiteguardMembers();
   if (page === "siteguardReports") loadSiteguardReports();
+  if (page === "siteguardRequests") loadSiteguardRequests();
 
   document.getElementById("overviewStats").style.display =
     page === "overview" ? "block" : "none";

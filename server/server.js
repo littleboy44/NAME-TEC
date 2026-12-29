@@ -761,6 +761,122 @@ app.get("/api/admin/dashboard", verifyAdmin, async (req, res) => {
 
 
 // SITEGUARD 보고서 내부 수신: 공유 비밀키 인증
+
+// SITEGUARD premium request receiver
+app.post("/api/internal/siteguard/requests", async (req, res) => {
+  try {
+    const expected = process.env.FUSEBOX_SHARED_SECRET || "";
+    const supplied = req.headers["x-fusebox-secret"] || "";
+
+    if (!expected || supplied !== expected) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
+
+    const item = req.body || {};
+    const requestId = String(item.request_id || "");
+    const email = String(item.email || "").trim();
+    const target = String(item.target || "").trim();
+
+    if (!/^[a-f0-9]{32}$/.test(requestId) ||
+        !email || email.length > 320 ||
+        !target || target.length > 2048 ||
+        item.authorized !== true) {
+      return res.status(400).json({ message: "Invalid SITEGUARD request." });
+    }
+
+    await db.query(`
+      INSERT INTO siteguard_requests
+        (request_id, siteguard_user_id, email, target, request_note,
+         status, created_at, updated_at)
+      VALUES ($1,$2,$3,$4,$5,'received',
+              COALESCE($6::timestamptz, CURRENT_TIMESTAMP),
+              CURRENT_TIMESTAMP)
+      ON CONFLICT (request_id) DO UPDATE SET
+        siteguard_user_id = EXCLUDED.siteguard_user_id,
+        email = EXCLUDED.email,
+        target = EXCLUDED.target,
+        request_note = EXCLUDED.request_note,
+        updated_at = CURRENT_TIMESTAMP
+    `, [
+      requestId,
+      String(item.user_id || ""),
+      email,
+      target,
+      String(item.request_note || "").slice(0, 2000),
+      item.created_at || null
+    ]);
+
+    return res.json({ status: "received", request_id: requestId });
+  } catch (error) {
+    console.error("SITEGUARD request receiver error:", error);
+    return res.status(500).json({ message: "Could not save request." });
+  }
+});
+
+app.get("/api/admin/siteguard/requests", verifyAdmin, async (req, res) => {
+  try {
+    const q = String(req.query.q || "").trim().slice(0, 200);
+    const result = await db.query(`
+      SELECT request_id, siteguard_user_id, email, target,
+             request_note, status, created_at, updated_at
+      FROM siteguard_requests
+      WHERE (
+        $1 = '' OR request_id ILIKE '%' || $1 || '%'
+        OR COALESCE(email, '') ILIKE '%' || $1 || '%'
+        OR target ILIKE '%' || $1 || '%'
+      )
+      ORDER BY created_at DESC
+      LIMIT 300
+    `, [q]);
+
+    return res.json({ total: result.rows.length, requests: result.rows });
+  } catch (error) {
+    console.error("SITEGUARD request list error:", error);
+    return res.status(500).json({ message: "Could not load requests." });
+  }
+});
+
+app.get("/api/admin/siteguard/requests/:id", verifyAdmin, async (req, res) => {
+  try {
+    const result = await db.query(
+      "SELECT * FROM siteguard_requests WHERE request_id = $1",
+      [req.params.id]
+    );
+    if (!result.rows.length) {
+      return res.status(404).json({ message: "Request not found." });
+    }
+    return res.json({ request: result.rows[0] });
+  } catch (error) {
+    console.error("SITEGUARD request detail error:", error);
+    return res.status(500).json({ message: "Could not load request." });
+  }
+});
+
+app.patch("/api/admin/siteguard/requests/:id/status", verifyAdmin, async (req, res) => {
+  try {
+    const allowed = ["received", "in_progress", "completed"];
+    const status = String(req.body?.status || "");
+    if (!allowed.includes(status)) {
+      return res.status(400).json({ message: "Invalid status." });
+    }
+
+    const result = await db.query(`
+      UPDATE siteguard_requests
+      SET status = $1, updated_at = CURRENT_TIMESTAMP
+      WHERE request_id = $2
+      RETURNING request_id, status, updated_at
+    `, [status, req.params.id]);
+
+    if (!result.rows.length) {
+      return res.status(404).json({ message: "Request not found." });
+    }
+    return res.json(result.rows[0]);
+  } catch (error) {
+    console.error("SITEGUARD request status error:", error);
+    return res.status(500).json({ message: "Could not update status." });
+  }
+});
+
 app.post("/api/internal/siteguard/reports", async (req, res) => {
   try {
     const expected = process.env.FUSEBOX_SHARED_SECRET || "";
